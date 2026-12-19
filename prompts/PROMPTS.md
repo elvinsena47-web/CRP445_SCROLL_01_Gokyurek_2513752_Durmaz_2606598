@@ -123,4 +123,17 @@ Changed:  next time, say "fill the outcome in prompts/PROMPTS.md" as the
           ("Today" is crossed by the rail meter).
 Time:     ~10 min
 
+## 2026-12-19  P05 motion
+
+Prompt:   "Read prompts/P05_motion.md and carry it out exactly. When you
+          finish, fill the outcome of the P05 entry in prompts/PROMPTS.md
+          and tick P05 in context/PLAN.md." (draft unedited, plus the
+          record-keeping sentence learned in P04)
+Door:     IDE (Codex in VS Code)
+Asked for: what moves, how far, how fast; what never moves; no count-up on
+          the claim; reduced motion keeps the argument
+Result:   OUTCOME_PENDING
+Changed:  OUTCOME_PENDING
+Time:     OUTCOME_PENDING
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->
