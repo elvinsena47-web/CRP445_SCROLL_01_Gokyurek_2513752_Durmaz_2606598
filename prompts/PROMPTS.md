@@ -161,6 +161,12 @@ Result:   All twelve probe checks passed. The cold open shows one hairline
           and a sentence. Chrome showed no horizontal overflow across all
           six beats at 320 × 568. At 1000 × 750 the meter cleared the band
           by 65 px horizontally. At 1440 × 900 the rail has its own column.
+          Claude Code (app) re-checked in the browser: 1000 × 700 rail list
+          hidden, meter at x 970, right of the band end; 1440 × 900 list in
+          its own column (x 1216-1406, canvas ends at 1185); 320 × 640 no
+          horizontal scroll. Note for P07/P09: gold now marks both the
+          opening line (all of Earth's history) and the human hairline;
+          the jury may ask which one the accent means.
 Changed:  src/app.js, styles/stage.css, docs/screenshots/P06_*.png (twelve
           captures), context/PLAN.md, prompts/PROMPTS.md
 Time:     About three minutes
