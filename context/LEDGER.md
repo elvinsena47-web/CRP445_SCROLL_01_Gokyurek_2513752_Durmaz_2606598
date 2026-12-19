@@ -57,5 +57,18 @@ Because:   the brief asks for two doors, three phases each, and says not to
            run the final checks in the app.
 Undo cost: low.
 
+## 2026-12-19  `earth.human_ma` cites the card, not Omo Kibish
+
+Chosen:    source "Case card: Homo sapiens 0.300 Ma, on the CGMW 2023 chart
+           scale"; value stays 0.30 Ma, the same input the anchor divides by.
+Rejected:  the starter's "Omo Kibish dated 0.233 Ma". It is a second source
+           the card does not name, and 0.233 would give 0.0051 %, not the
+           anchor's 0.0066 %: two numbers on one page that disagree.
+Because:   the one rule (no second data source) and check nine's spirit: one
+           input, one path to the printed number.
+Undo cost: low now; medium after P03.
+
+---
+
 <!-- At least five by P11, and at least two must be rejections we actually
      wanted to make. -->

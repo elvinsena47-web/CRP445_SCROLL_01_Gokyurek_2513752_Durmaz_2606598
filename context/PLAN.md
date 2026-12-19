@@ -14,7 +14,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 ## The twelve phases
 
 - [x] **P00 setup** — SETUP_PROMPT.md authored, interview answered, scaffold approved
-- [ ] **P01 spine** — `story.json` with six beats and one claim; no pixels
+- [x] **P01 spine** — `story.json` with six beats and one claim; no pixels
 - [ ] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [ ] **P03 data** — every numeral bound to a claim; audit empty
 - [ ] **P04 type** — scale, measure, weight, one accent colour
@@ -39,10 +39,11 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-<!-- One sentence. What the next session should do, and in which folder. -->
+`P02` (Elvin drives, Başak reviews): sketch the six frames on paper, then run
+`prompts/P02_stage.md`. One linear band, one hairline, plain shapes.
 
-`P01` (Elvin drives, Başak reviews): run `prompts/P01_spine.md`. Author `story.json` for this card from `reference/case_01.json` and the
-starter's shape. Six beats, one claim, no scenes yet.
+Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
+Verified in P01: `beatAt(beats, 0.34) = 2`.
 
 ## Risks, in the order they will bite
 
@@ -54,9 +55,11 @@ starter's shape. Six beats, one claim, no scenes yet.
    not designs, and a map or a chart is a real piece of work. Budget a day.
 4. **The 320 px layout.** Design the type scale first, or you will write a
    second stylesheet and let it drift.
-5. **A second source in the starter.** `earth.human_ma` cites "Omo Kibish dated
+5. ~~**A second source in the starter.**~~ Resolved in P01 (LEDGER). `earth.human_ma` cites "Omo Kibish dated
    0.233 Ma", which is not on the card and disagrees with the 0.300 Ma the
    anchor uses. Decide in P01: rewrite the source from the card, or drop it.
 6. **The sub-pixel hairline.** 6.6 mm of a 100 m tape is far below one pixel.
    Any close-up must be labelled as a zoom of a linear scale, never as a new
    scale (the card's trap).
+7. **Typed numbers in `attrib` and `standfirst`.** "1 m of tape = 45.4 Ma"
+   and "six millimetres" are printed text, not claims. Bind or reword in P03.

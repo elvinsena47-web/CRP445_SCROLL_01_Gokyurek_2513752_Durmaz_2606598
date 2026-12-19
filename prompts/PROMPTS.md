@@ -42,4 +42,21 @@ Changed:  answer 2: dropped ChatGPT chat (not a door); answer 5: hairline is
           timeline", a visible error instead.
 Time:     ~30 min
 
+## 2026-12-19  P01 spine
+
+Prompt:   prompts/P01_spine.md, unedited draft
+Door:     app (Claude Code desktop)
+Asked for: story.json matching the card's six beats and claims; the
+          `earth.human_ma` source decided; no pixels
+Result:   story.json already matched the card's six beats (names, start,
+          end, line) and anchor; checked field by field against
+          reference/case_01.json. Replaced two sources with the card's
+          wording, dropping "Omo Kibish 0.233 Ma" (second source, and it
+          would print 0.0051 % beside the anchor's 0.0066 %). Our boundary
+          vector 0.34 -> beat 2 confirmed. vectors: All vectors pass; probe:
+          11/12 (check 3, commits). Capture: docs/ekran_goruntuleri/02.
+Changed:  nothing in the prompt; noted for P03 that `attrib` and
+          `standfirst` still carry typed numbers ("45.4 Ma", "six millimetres").
+Time:     ~10 min
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->
