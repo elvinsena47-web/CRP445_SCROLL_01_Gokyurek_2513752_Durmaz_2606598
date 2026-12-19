@@ -112,7 +112,9 @@ Result:   Codex changed only `styles/stage.css`: system font stack (one
           375 px masthead with the figure beside the kicker. It did NOT fill
           this entry or tick PLAN, although the prompt said to; done by
           Claude Code (app) afterwards. Checked: vectors pass, probe 12/12,
-          no horizontal scroll at 375 px.
+          no horizontal scroll at 375 px. Codex completed verification and
+          saved both opening frames in docs/screenshots/P04_375.png and
+          docs/screenshots/P04_1440.png. Checks 11 and 12 passed again.
 Changed:  next time, say "fill the outcome in prompts/PROMPTS.md" as the
           last numbered step, not inside "Done when". Found for P06: the
           larger chapter rail now sits on the band's right end at ~1000 px
