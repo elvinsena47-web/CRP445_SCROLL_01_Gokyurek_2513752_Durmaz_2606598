@@ -147,4 +147,18 @@ Changed:  src/app.js, styles/stage.css, context/LEDGER.md, context/PLAN.md,
           prompts/PROMPTS.md
 Time:     About two minutes
 
+## 2026-12-19  P06 craft
+
+Prompt:   "Read prompts/P06_craft.md and carry it out exactly. Also fix the
+          chapter rail crossing the band's Today label at about 1000 px
+          (context/PLAN.md, risk 8). When you finish, fill the outcome of
+          the P06 entry in prompts/PROMPTS.md and tick P06 in
+          context/PLAN.md."
+Door:     IDE (Codex in VS Code)
+Asked for: composition and rhythm at 320 px and 1440 px, six captures each,
+          one moment of restraint, the rail/band overlap fixed
+Result:   OUTCOME_PENDING
+Changed:  OUTCOME_PENDING
+Time:     OUTCOME_PENDING
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->
