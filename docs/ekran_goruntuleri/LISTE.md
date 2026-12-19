@@ -1,0 +1,12 @@
+# Ekran görüntüleri
+
+Her görüntüde görev çubuğundaki saat ve tarih görünür. Dosya adı:
+`SIRA_ASAMA_NEYIN-GORUNTUSU.png`. Yeni görüntü almak için:
+
+```
+powershell -ExecutionPolicy Bypass -File docs/ekran_goruntuleri/cek.ps1 P01 vectors_gecti "node tools/vectors.mjs çıktısı"
+```
+
+| # | aşama | tarih ve saat | dosya | ne gösteriyor |
+|---|---|---|---|---|
+| 01 | P00 | 2026-12-19 19:45 | `01_P00_github_yayinlandi.png` | VS Code: "P00: setup" commit'i ve deponun GitHub'a yayınlandığı bildirim |
