@@ -17,3 +17,4 @@ powershell -ExecutionPolicy Bypass -File docs/ekran_goruntuleri/cek.ps1 P01 vect
 | 06 | P04 | 2026-12-19 20:27 | `06_P04_codex_prompt_hazir.png` | VS Code: Codex paneli açık, P04 promptu yazıldı (IDE kapısı) |
 | 07 | P04 | 2026-12-19 20:32 | `07_P04_yeni_yazi_tipi.png` | P04 sonrası: sistem yazı tipi, kalın başlık, tek vurgu rengi (Codex, IDE kapısı) |
 | 08 | P04 | 2026-12-19 20:36 | `08_P04_codex_bitti.png` | VS Code: Codex P04 özeti (7 dk 25 sn çalıştı, 12/12, kendi commit'i 9d6d9d2) |
+| 09 | P05 | 2026-12-19 20:41 | `09_P05_codex_bitti.png` | VS Code: Codex P05 özeti (1 dk 39 sn, 12/12, commit eb0fd24) |

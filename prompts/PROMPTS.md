@@ -135,7 +135,14 @@ Asked for: what moves, how far, how fast; what never moves; no count-up on
 Result:   PASS on probe check 10 and all other checks. All vectors pass.
           Fixed spans and exact anchor, no zoom. A simulated DOM test
           covered both scroll directions and reduced motion at startup
-          and on preference change.
+          and on preference change. Codex did not open a browser;
+          Claude Code (app) then checked the page at localhost:5401: all six
+          beats print the right chapter and figure (4 540 Ma, 100 m,
+          4 540 Ma, 538.8 Ma, 0.30 Ma, 0.0066 %), text route opens and
+          closes, no console errors. Note: the preview pane delivers no
+          scroll events on its own (the old rAF loop hid this); with the
+          loop gone, the page relies on the browser's scroll event, which
+          real browsers send. Screenshot: docs/ekran_goruntuleri/09.
 Changed:  src/app.js, styles/stage.css, context/LEDGER.md, context/PLAN.md,
           prompts/PROMPTS.md
 Time:     About two minutes

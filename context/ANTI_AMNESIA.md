@@ -26,7 +26,7 @@ tell you about phases we have finished.
 - This page runs on **localhost:5401** and serves one document plus one module.
 - The claim is **earth.present_share = 0.0066 %**, and its source line says
   **CGMW 2023 chart; Homo sapiens 0.300 Ma against 4,540 Ma**.
-- We are on **P05 motion**: P04 type done, P06 craft next.
+- We are on **P06 craft**: P05 motion done, P07 claim check next.
 
 ## If you cannot say them back
 

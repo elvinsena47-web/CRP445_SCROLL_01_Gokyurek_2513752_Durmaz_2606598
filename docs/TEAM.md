@@ -19,7 +19,7 @@ person's performance.
 |---|---|---|
 | P00 setup | Elvin | Başak |
 | (P01-P03) | Elvin (app door) | Başak |
-| (P04) | Elvin (IDE door, Codex) | Başak |
+| (P04-P05) | Elvin (IDE door, Codex) | Başak |
 | P01 spine | | |
 | P02 stage | | |
 | P03 data | | |
