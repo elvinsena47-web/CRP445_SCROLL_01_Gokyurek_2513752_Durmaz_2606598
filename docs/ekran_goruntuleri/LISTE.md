@@ -11,3 +11,4 @@ powershell -ExecutionPolicy Bypass -File docs/ekran_goruntuleri/cek.ps1 P01 vect
 |---|---|---|---|---|
 | 01 | P00 | 2026-12-19 19:45 | `01_P00_github_yayinlandi.png` | VS Code: "P00: setup" commit'i ve deponun GitHub'a yayınlandığı bildirim |
 | 02 | P01 | 2026-12-19 19:52 | `02_P01_vectors_ve_probe.png` | P01 sonrası: vectors geçti, probe 11/12 (yalnız commit sayısı eksik) |
+| 03 | P02 | 2026-12-19 20:01 | `03_P02_sayfa_tarayicida.png` | P02: sayfa localhost:5401'de açık, tek şerit sahnesi |

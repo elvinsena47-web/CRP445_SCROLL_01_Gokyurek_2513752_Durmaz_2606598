@@ -9,7 +9,7 @@
 //      fallback bolted on at the end; it is the same story, printed.
 
 import {
-  beatAt, resolve, clamp01, lerp, smoothstep, easeOutExpo,
+  beatAt, resolve, clamp01, smoothstep,
   formatClaim, auditClaims, fixed,
 } from './engine.js';
 
@@ -244,8 +244,8 @@ function renderScene(r) {
   g.clearRect(0, 0, state.w, state.h);
 
   const beat = state.beats[r.index];
-  const scene = beat.scene || { kind: 'tape' };
-  const fn = SCENES[scene.kind] || SCENES.tape;
+  const scene = beat.scene || { kind: 'empty' };
+  const fn = SCENES[scene.kind] || SCENES.empty;
   try {
     fn(g, { w: state.w, h: state.h, r, scene, story: state.story, t: performance.now() / 1000 });
   } catch (err) {
@@ -257,172 +257,125 @@ function renderScene(r) {
 /** Shared helpers for the scene painters. */
 const ink = (a = 1) => `rgba(242,237,228,${a})`;
 const gold = (a = 1) => `rgba(216,162,74,${a})`;
+const FONT = (px) => `${px}px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`;
 
-function rule(g, x1, y, x2, alpha = 0.16) {
-  g.strokeStyle = ink(alpha);
+// One band, the same length in every beat. The scale never changes: a scene may
+// shade part of the band or mark a point on it, but it may not stretch, zoom or
+// bend the axis. That is the card's trap, and this geometry is the guard.
+function bandGeometry(w, h) {
+  const x0 = Math.round(w * 0.08);
+  const x1 = Math.round(w * 0.92);
+  const bh = Math.max(14, Math.round(h * 0.035));
+  const y = Math.round(h * 0.56);
+  return { x0, x1, y, bh, len: x1 - x0 };
+}
+
+/** Claim value by key; a missing claim is an error, never a default. */
+function claimValue(story, key) {
+  const c = story.claims[key];
+  if (!c || !Number.isFinite(Number(c.value))) throw new Error(`scene needs claim "${key}"`);
+  return Number(c.value);
+}
+
+/** x for a moment "ma" million years ago, on the linear band. Today is x1. */
+function xAgo(geo, story, ma) {
+  const age = claimValue(story, 'earth.age_ma');
+  return geo.x0 + (1 - ma / age) * geo.len;
+}
+
+function drawBand(g, geo, story) {
+  g.fillStyle = ink(0.06);
+  g.fillRect(geo.x0, geo.y - geo.bh / 2, geo.len, geo.bh);
+  g.strokeStyle = ink(0.35);
+  g.lineWidth = 1;
+  g.strokeRect(geo.x0 + 0.5, geo.y - geo.bh / 2 + 0.5, geo.len - 1, geo.bh - 1);
+  // end labels: the age comes from its claim, "Today" is a word, not a number
+  g.fillStyle = ink(0.6);
+  g.font = FONT(12);
+  g.textBaseline = 'top';
+  g.textAlign = 'left';
+  g.fillText(formatClaim(story.claims['earth.age_ma']) + ' ago', geo.x0, geo.y + geo.bh / 2 + 10);
+  g.textAlign = 'right';
+  g.fillText('Today', geo.x1, geo.y + geo.bh / 2 + 10);
+  g.textAlign = 'left';
+}
+
+/** Shade the band between two "Ma ago" moments, growing in with the beat. */
+function shade(g, geo, story, fromMa, toMa, grow, colour) {
+  const a = xAgo(geo, story, fromMa);
+  const b = xAgo(geo, story, toMa);
+  g.fillStyle = colour;
+  g.fillRect(a, geo.y - geo.bh / 2, (b - a) * grow, geo.bh);
+}
+
+/** The hairline: drawn one pixel wide, which is far wider than its true width. */
+function hairline(g, geo, story, label) {
+  const x = Math.min(geo.x1 - 1, xAgo(geo, story, claimValue(story, 'earth.human_ma')));
+  g.strokeStyle = gold(1);
   g.lineWidth = 1;
   g.beginPath();
-  g.moveTo(x1, y + 0.5);
-  g.lineTo(x2, y + 0.5);
+  g.moveTo(Math.round(x) + 0.5, geo.y - geo.bh / 2 - 6);
+  g.lineTo(Math.round(x) + 0.5, geo.y + geo.bh / 2 + 34);
   g.stroke();
+  if (!label) return;
+  g.textAlign = 'right';
+  g.textBaseline = 'top';
+  g.font = FONT(13);
+  g.fillStyle = gold(1);
+  g.fillText('Homo sapiens', geo.x1 - 8, geo.y + geo.bh / 2 + 30);
+  g.font = FONT(12);
+  g.fillStyle = ink(0.5);
+  g.fillText('line drawn wider than its true width', geo.x1 - 8, geo.y + geo.bh / 2 + 50);
+  g.textAlign = 'left';
 }
 
-// ── six scenes. Every one is data-driven, and every one is safe at any size.
+// ── six scenes, one band. Every one is data-driven and safe at any size.
 const SCENES = {
-  // A measured tape. Good for duration, depth and scale.
-  tape(g, { w, h, r }) {
-    const y = h * 0.54;
-    const x0 = w * 0.08;
-    const x1 = w * 0.92;
-    rule(g, x0, y, x1, 0.22);
+  // Beat 1: the empty band. The whole of Earth's history, nothing marked.
+  empty(g, { w, h, story }) {
+    drawBand(g, bandGeometry(w, h), story);
+  },
 
-    const ticks = 40;
-    for (let i = 0; i <= ticks; i++) {
-      const t = i / ticks;
-      const tall = i % 5 === 0;
-      const x = lerp(x0, x1, t);
-      g.strokeStyle = ink(tall ? 0.4 : 0.16);
-      g.lineWidth = 1;
+  // Beat 2: the same band read as a tape, one tick per metre.
+  ruler(g, { w, h, r, story }) {
+    const geo = bandGeometry(w, h);
+    drawBand(g, geo, story);
+    const metres = claimValue(story, 'tape.metres');
+    const shown = Math.round(metres * smoothstep(Math.min(1, r.local * 1.5)));
+    for (let i = 0; i <= shown; i++) {
+      const x = Math.round(geo.x0 + (i / metres) * geo.len) + 0.5;
+      const tall = i % 10 === 0;
+      g.strokeStyle = ink(tall ? 0.55 : 0.22);
       g.beginPath();
-      g.moveTo(x + 0.5, y);
-      g.lineTo(x + 0.5, y + (tall ? 13 : 6));
+      g.moveTo(x, geo.y - geo.bh / 2);
+      g.lineTo(x, geo.y - geo.bh / 2 + (tall ? geo.bh : geo.bh * 0.4));
       g.stroke();
     }
-
-    const head = lerp(x0, x1, smoothstep(r.eased));
-    g.strokeStyle = gold(0.95);
-    g.lineWidth = 1.4;
-    g.beginPath();
-    g.moveTo(x0, y);
-    g.lineTo(head, y);
-    g.stroke();
-
-    g.fillStyle = gold(1);
-    g.beginPath();
-    g.arc(head, y, 3.4, 0, Math.PI * 2);
-    g.fill();
-
-    g.fillStyle = gold(0.22);
-    g.beginPath();
-    g.arc(head, y, 12 + 3 * Math.sin(performance.now() / 700), 0, Math.PI * 2);
-    g.fill();
   },
 
-  // One proportional band. Good for a share, a percentage, a fraction.
-  band(g, { w, h, r, scene }) {
-    const pad = w * 0.1;
-    const y = h * 0.5;
-    const bw = w - pad * 2;
-    const bh = Math.max(6, h * 0.012);
-    const p = clamp01(Number(scene.value ?? r.eased));
-
-    g.fillStyle = ink(0.07);
-    g.fillRect(pad, y - bh / 2, bw, bh);
-
-    const fill = lerp(0, bw, smoothstep(p * Math.min(1, r.local * 1.6 + 0.35)));
-    g.fillStyle = gold(0.85);
-    g.fillRect(pad, y - bh / 2, fill, bh);
-
-    g.strokeStyle = gold(0.5);
-    g.lineWidth = 1;
-    g.beginPath();
-    g.moveTo(pad + fill + 0.5, y - bh * 2.4);
-    g.lineTo(pad + fill + 0.5, y + bh * 2.4);
-    g.stroke();
+  // Beat 3 and 4: shade a span named by two claims (Ma ago, from and to).
+  shade(g, { w, h, r, scene, story }) {
+    const geo = bandGeometry(w, h);
+    drawBand(g, geo, story);
+    const from = claimValue(story, scene.from);
+    const to = scene.to ? claimValue(story, scene.to) : 0;
+    shade(g, geo, story, from, to, smoothstep(Math.min(1, r.local * 2)), ink(0.28));
   },
 
-  // A stack. Good for a decomposition into parts.
-  stack(g, { w, h, r, scene }) {
-    const pad = w * 0.1;
-    const bw = w - pad * 2;
-    const bh = Math.max(10, h * 0.026);
-    const y = h * 0.5 - bh / 2;
-    const parts = scene.parts && scene.parts.length ? scene.parts : [0.31, 0.24, 0.2, 0.15, 0.1];
-
-    let x = pad;
-    parts.forEach((p, i) => {
-      const seg = bw * p * smoothstep(Math.min(1, r.local * 1.8 + 0.2 - i * 0.06));
-      g.fillStyle = i === 0 ? gold(0.85) : ink(0.16 + i * 0.06);
-      g.fillRect(x, y, Math.max(0, seg - 1), bh);
-      x += bw * p;
-    });
-
-    rule(g, pad, y + bh * 2, pad + bw, 0.12);
+  // Beat 5: the hairline, labelled, at the true position of 0.30 Ma ago.
+  hairline(g, { w, h, story }) {
+    const geo = bandGeometry(w, h);
+    drawBand(g, geo, story);
+    hairline(g, geo, story, true);
   },
 
-  // A sweep across a grid. Good for a map, a surface, a shadow.
-  sweep(g, { w, h, r, scene }) {
-    const cols = Number(scene.cols || 18);
-    const rows = Number(scene.rows || 10);
-    const pad = w * 0.08;
-    const cw = (w - pad * 2) / cols;
-    const ch = Math.min(cw, (h * 0.52) / rows);
-    const top = h * 0.26;
-    const reach = smoothstep(r.eased) * (cols + rows);
-
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        const d = x + y * 0.6;
-        const on = d < reach;
-        const a = on ? 0.1 + 0.5 * (1 - d / (cols + rows)) : 0.03;
-        g.fillStyle = on ? gold(a) : ink(a);
-        g.fillRect(pad + x * cw + 1, top + y * ch + 1, Math.max(0, cw - 2), Math.max(0, ch - 2));
-      }
-    }
-  },
-
-  // A drift of points. Good for population, particles, an accumulation.
-  drift(g, { w, h, r, scene }) {
-    const n = Number(scene.count || 240);
-    const cx = w * 0.5;
-    const cy = h * 0.48;
-    const spread = Math.min(w, h) * 0.36;
-    const seed = Number(scene.seed || 7);
-    const t = performance.now() / 2600;
-
-    for (let i = 0; i < n; i++) {
-      const k = pseudo(i * 1.37 + seed);
-      const j = pseudo(i * 2.71 + seed * 3.1);
-      const a = k * Math.PI * 2;
-      const rad = Math.sqrt(j) * spread * (0.35 + 0.65 * smoothstep(r.eased));
-      const x = cx + Math.cos(a + t * 0.12) * rad;
-      const y = cy + Math.sin(a + t * 0.1) * rad * 0.62;
-      g.fillStyle = gold(0.22 + 0.5 * (1 - rad / spread));
-      g.fillRect(x, y, 1.6, 1.6);
-    }
-  },
-
-  // A horizontal field of lines. Good for sound, signal, dialogue, rhythm.
-  wave(g, { w, h, r, scene }) {
-    const lanes = Number(scene.lanes || 9);
-    const pad = w * 0.08;
-    const top = h * 0.3;
-    const laneH = (h * 0.36) / lanes;
-    const amp = Number(scene.amplitude || 0.5);
-    const phase = smoothstep(r.eased) * Math.PI * 2;
-
-    for (let l = 0; l < lanes; l++) {
-      const y = top + l * laneH + laneH / 2;
-      g.strokeStyle = l === lanes - 1 ? gold(0.8) : ink(0.2);
-      g.lineWidth = l === lanes - 1 ? 1.5 : 1;
-      g.beginPath();
-      for (let x = 0; x <= w - pad * 2; x += 4) {
-        const u = x / (w - pad * 2);
-        const env = Math.sin(u * Math.PI);
-        const yy = y + Math.sin(u * 9 + phase + l * 0.7) * laneH * 0.42 * amp * env;
-        if (x === 0) g.moveTo(pad, yy); else g.lineTo(pad + x, yy);
-      }
-      g.stroke();
-    }
+  // Beat 6: the same band and hairline; the anchor number is the masthead's.
+  coda(g, { w, h, story }) {
+    const geo = bandGeometry(w, h);
+    drawBand(g, geo, story);
+    hairline(g, geo, story, false);
   },
 };
-
-// A deterministic pseudo-random number in 0..1. No Math.random anywhere: the
-// scene must look the same after a reload, and a screenshot must be repeatable.
-function pseudo(n) {
-  const x = Math.sin(n * 12.9898) * 43758.5453;
-  return x - Math.floor(x);
-}
 
 // ── text route ──────────────────────────────────────────────────────────────
 function buildTextRoute(story) {

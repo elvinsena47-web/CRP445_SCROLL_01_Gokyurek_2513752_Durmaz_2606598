@@ -70,5 +70,19 @@ Undo cost: low now; medium after P03.
 
 ---
 
+## 2026-12-19  one band for all six beats; the starter's scenes removed
+
+Chosen:    one `bandGeometry()` shared by every scene: same x0, x1 and height
+           in all six beats. Scenes only shade a span or mark a point.
+Rejected:  the starter's particle drift, grid sweep and wave field. They
+           looked richer, but the card allows one band, one hairline, one
+           typeface, and a different shape per beat would make the reader
+           compare shapes instead of lengths.
+Because:   the card's legal scene, and the trap: if every beat uses the same
+           geometry, nothing can quietly rescale the axis.
+Undo cost: medium; high after P05.
+
+---
+
 <!-- At least five by P11, and at least two must be rejections we actually
      wanted to make. -->

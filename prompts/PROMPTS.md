@@ -59,4 +59,24 @@ Changed:  nothing in the prompt; noted for P03 that `attrib` and
           `standfirst` still carry typed numbers ("45.4 Ma", "six millimetres").
 Time:     ~10 min
 
+## 2026-12-19  P02 stage
+
+Prompt:   prompts/P02_stage.md, plus our six-frame storyboard
+          (docs/storyboard/P02_storyboard_taslak.webp)
+Door:     app (Claude Code desktop)
+Asked for: one pinned stage, one band of constant length in every beat, one
+          hairline; replace the starter's particle, grid and wave scenes
+Result:   replaced the starter's six generic scenes (particles, grid, stack,
+          wave) with one band whose geometry is shared by every beat:
+          empty, ruler (one tick per metre from `tape.metres`), shade from
+          4,540 to 1,540 Ma ago, shade from the Cambrian, hairline, coda.
+          Every x position is computed from claims; nothing typed. Checked
+          all six beats at 1211 px and beat five at 375 px (no horizontal
+          scroll). Capture: docs/ekran_goruntuleri/03.
+Changed:  the "Homo sapiens" label first sat above the band and ran into
+          the chapter rail; moved it below. Added claim
+          `story.after_first_span_ma` (1,540 Ma, derived) so beat three's
+          shading comes from data, not from a typed fraction.
+Time:     ~25 min
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->

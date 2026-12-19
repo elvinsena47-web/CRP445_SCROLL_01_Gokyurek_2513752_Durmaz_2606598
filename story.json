@@ -15,9 +15,7 @@
         "earth.age_ma"
       ],
       "scene": {
-        "kind": "drift",
-        "count": 260,
-        "seed": 11
+        "kind": "empty"
       }
     },
     {
@@ -30,7 +28,7 @@
         "tape.metres"
       ],
       "scene": {
-        "kind": "tape"
+        "kind": "ruler"
       },
       "attrib": "1 m of tape = 45.4 Ma"
     },
@@ -44,9 +42,9 @@
         "earth.age_ma"
       ],
       "scene": {
-        "kind": "sweep",
-        "cols": 22,
-        "rows": 9
+        "kind": "shade",
+        "from": "earth.age_ma",
+        "to": "story.after_first_span_ma"
       }
     },
     {
@@ -59,13 +57,8 @@
         "cambrian.start_ma"
       ],
       "scene": {
-        "kind": "stack",
-        "parts": [
-          0.62,
-          0.2,
-          0.11,
-          0.07
-        ]
+        "kind": "shade",
+        "from": "cambrian.start_ma"
       }
     },
     {
@@ -78,8 +71,7 @@
         "earth.human_ma"
       ],
       "scene": {
-        "kind": "band",
-        "value": 0.28
+        "kind": "hairline"
       },
       "attrib": "Measured, not estimated"
     },
@@ -93,9 +85,7 @@
         "earth.present_share"
       ],
       "scene": {
-        "kind": "wave",
-        "lanes": 7,
-        "amplitude": 0.42
+        "kind": "coda"
       },
       "attrib": "the whole point"
     }
@@ -135,6 +125,13 @@
       "unit": "%",
       "digits": 4,
       "source": "CGMW 2023 chart; Homo sapiens 0.300 Ma against 4,540 Ma"
+    },
+    "story.after_first_span_ma": {
+      "label": "End of the first three billion years",
+      "value": 1540,
+      "unit": "Ma",
+      "digits": 0,
+      "source": "Derived: 4,540 Ma minus the 3,000 Ma of the card's beat \"The first three billion\""
     }
   },
   "sources": "IUGS/CGMW 2023 chronostratigraphic chart; Cohen, Finney, Gibbard & Fan, The ICS International Chronostratigraphic Chart, Episodes 36 (2013) 199-204. The 100 m tape is a teaching device, not a measurement of the Earth."

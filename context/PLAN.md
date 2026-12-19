@@ -15,7 +15,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 
 - [x] **P00 setup** — SETUP_PROMPT.md authored, interview answered, scaffold approved
 - [x] **P01 spine** — `story.json` with six beats and one claim; no pixels
-- [ ] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
+- [x] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [ ] **P03 data** — every numeral bound to a claim; audit empty
 - [ ] **P04 type** — scale, measure, weight, one accent colour
 - [ ] **P05 motion** — what moves, how far, how fast, what never moves
@@ -39,8 +39,10 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-`P02` (Elvin drives, Başak reviews): sketch the six frames on paper, then run
-`prompts/P02_stage.md`. One linear band, one hairline, plain shapes.
+`P03` (Elvin drives, Başak reviews): run `prompts/P03_data.md`. Bind the typed
+numbers in `attrib`/`standfirst` ("45.4 Ma", "six millimetres", "4.54"),
+add the 6.6 mm claim for beat five, and build our rejection (shares not
+summing to 1.000 -> visible error, title and question stay).
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.
