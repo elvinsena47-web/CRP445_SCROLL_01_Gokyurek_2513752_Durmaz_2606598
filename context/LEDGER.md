@@ -112,5 +112,18 @@ Undo cost: low.
 
 ---
 
+## 2026-12-19  P09 gold marks Homo sapiens
+
+Chosen:    Reserve gold for the human hairline and its label. Draw the
+           opening line, type, progress and focus indicators in neutral ink.
+Rejected:  Repeating gold across the opening line and interface.
+Because:   The opening line spans all of Earth's history. Giving it the same
+           colour as the tiny human interval suggests they measure the same
+           thing. The label and vertical stroke also identify the mark
+           for readers who cannot distinguish the colours.
+Undo cost: low now. Refresh affected captures if the palette changes again.
+
+---
+
 <!-- At least five by P11, and at least two must be rejections we actually
      wanted to make. -->

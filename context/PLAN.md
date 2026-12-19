@@ -22,7 +22,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures per width
 - [x] **P07 claim check** — anchor recomputed by hand and compared
 - [x] **P08 performance** — bytes under budget, no long task over 100 ms
-- [ ] **P09 accessibility** — keyboard path, focus order, contrast, text route
+- [x] **P09 accessibility** — keyboard path, focus order, contrast, text route
 - [ ] **P10 harden** — break it on purpose; write the recovery files
 - [ ] **P11 package** — twelve checks, receipt, four-minute defence
   - [x] **Before packaging:** hand-drawn storyboard photographed on
@@ -43,7 +43,7 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-Run `prompts/P09_accessibility.md` for P09 accessibility.
+Run `prompts/P10_harden.md` for P10. The manual audit remains with the auditor.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.

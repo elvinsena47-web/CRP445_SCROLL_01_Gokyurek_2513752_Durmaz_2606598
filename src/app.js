@@ -16,6 +16,7 @@ import {
 const STORY_URL = new URL('../story.json', import.meta.url).href;
 
 const dom = {
+  skip: document.querySelector('.skip'),
   stage: document.getElementById('stage'),
   canvas: document.getElementById('scene'),
   chapter: document.getElementById('chapter'),
@@ -76,12 +77,16 @@ async function boot() {
   buildTextRoute(story);
   buildRail(story);
 
-  dom.toggle.addEventListener('click', () => setTextMode(!state.textMode));
+  dom.skip.addEventListener('click', (event) => {
+    event.preventDefault();
+    setTextMode(true, dom.skip);
+  });
+  dom.toggle.addEventListener('click', () => setTextMode(true, dom.toggle));
   dom.textBack.addEventListener('click', () => setTextMode(false));
 
   // the static route is visible from the start when motion is not wanted
   if (reduced.matches) {
-    setTextMode(true, { scroll: false });
+    setTextMode(true);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -126,7 +131,11 @@ function onScroll() {
 }
 
 function onKey(e) {
-  if (state.textMode) return;
+  if (state.textMode) {
+    if (e.key === 'Escape' && !reduced.matches) setTextMode(false);
+    return;
+  }
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const jump = e.key === 'ArrowDown' || e.key === 'PageDown' ? 1
     : e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0;
   if (!jump) return;
@@ -135,7 +144,7 @@ function onKey(e) {
   const travel = Math.max(1, spacer.offsetHeight - window.innerHeight);
   const next = state.lastIndex + jump;
   const beat = state.beats[Math.min(state.beats.length - 1, Math.max(0, next))];
-  if (beat) window.scrollTo({ top: beat.start * travel, behavior: 'auto' });
+  if (beat) window.scrollTo({ top: Math.ceil(beat.start * travel), behavior: 'auto' });
 }
 
 function draw() {
@@ -287,7 +296,7 @@ function hairline(g, geo, story, label) {
   g.fillStyle = gold(1);
   g.fillText('Homo sapiens', geo.x1 - 8, geo.y + geo.bh / 2 + 30);
   g.font = FONT(12);
-  g.fillStyle = ink(0.5);
+  g.fillStyle = ink(0.7);
   g.fillText('line drawn wider than its true width', geo.x1 - 8, geo.y + geo.bh / 2 + 50);
   g.textAlign = 'left';
 }
@@ -297,7 +306,7 @@ const SCENES = {
   // Open with just the full length of the scale.
   empty(g, { w, h }) {
     const geo = bandGeometry(w, h);
-    g.fillStyle = gold();
+    g.fillStyle = ink(0.75);
     g.fillRect(geo.x0, geo.y, geo.len, 1);
   },
 
@@ -310,7 +319,7 @@ const SCENES = {
     for (let i = 0; i <= shown; i++) {
       const x = Math.round(geo.x0 + (i / metres) * geo.len) + 0.5;
       const tall = i % 10 === 0;
-      g.strokeStyle = ink(tall ? 0.55 : 0.22);
+      g.strokeStyle = ink(tall ? 0.8 : 0.48);
       g.beginPath();
       g.moveTo(x, geo.y - geo.bh / 2);
       g.lineTo(x, geo.y - geo.bh / 2 + (tall ? geo.bh : geo.bh * 0.4));
@@ -324,7 +333,7 @@ const SCENES = {
     drawBand(g, geo, story);
     const from = claimValue(story, scene.from);
     const to = scene.to ? claimValue(story, scene.to) : 0;
-    shade(g, geo, story, from, to, ink(0.28));
+    shade(g, geo, story, from, to, ink(0.42));
   },
 
   // Beat 5: the hairline, labelled, at the true position of 0.30 Ma ago.
@@ -344,6 +353,11 @@ const SCENES = {
 
 // ── text route ──────────────────────────────────────────────────────────────
 function buildTextRoute(story) {
+  const anchor = story.claims[story.anchor];
+  document.getElementById('text-anchor').textContent =
+    'Homo sapiens has existed for ' + formatClaim(anchor) +
+    " of Earth's history. Written history covers only part of that time.";
+  document.getElementById('anchor-source').textContent = 'Source: ' + anchor.source;
   dom.textStandfirst.textContent = [story.question, fillTemplate(story.standfirst, story.claims)].filter(Boolean).join(' ');
   dom.textBeats.innerHTML = '';
   for (const b of story.beats) {
@@ -388,20 +402,26 @@ function buildRail(story) {
 }
 
 // ── text mode ───────────────────────────────────────────────────────────────
-function setTextMode(on, opts = {}) {
-  on = on || reduced.matches;
+function setTextMode(on, opener = null) {
+  if (on) {
+    opener ||= dom.skip === document.activeElement || dom.toggle === document.activeElement ? document.activeElement : null;
+    state.returnFocus = opener || dom.toggle;
+    state.returnY = window.scrollY;
+  }
   state.textMode = on;
-  dom.toggle.setAttribute('aria-pressed', String(on));
-  dom.toggle.textContent = on ? 'Read as scroll' : 'Read as text';
+  dom.skip.hidden = on;
+  document.querySelector('.scroller').hidden = on;
+  document.querySelector('.rail').hidden = on;
   dom.textRoute.hidden = !on;
-  dom.stage.style.display = on ? 'none' : '';
-  const spacer = document.querySelector('.spacer');
-  if (spacer) spacer.style.display = on ? 'none' : '';
-  if (on && opts.scroll !== false) {
-    dom.textRoute.scrollIntoView({ behavior: 'auto', block: 'start' });
-  } else if (!on) {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+  if (on) {
+    window.scrollTo(0, 0);
+    if (opener) {
+      document.getElementById('text-title').focus({ preventScroll: true });
+    }
+  } else {
+    window.scrollTo(0, state.returnY);
     resize();
+    state.returnFocus.focus({ preventScroll: true });
   }
 }
 

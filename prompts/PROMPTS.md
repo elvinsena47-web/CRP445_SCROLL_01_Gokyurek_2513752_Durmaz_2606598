@@ -218,8 +218,14 @@ Prompt:   "Read prompts/P09_accessibility.md and carry it out exactly. Do
 Door:     IDE (Codex in VS Code); the audit by Başak, by hand
 Asked for: keyboard path, focus order, contrast, the text route with the
           claim, source and counter-argument
-Result:   OUTCOME_PENDING
-Changed:  OUTCOME_PENDING
-Time:     OUTCOME_PENDING
+Result:   All twelve probe checks passed, including 10 and 12. Headless
+          Chrome verified skip and toggle entry, visible focus outlines,
+          Page Down, Escape and Back restoring focus and scroll position.
+          Reduced motion showed the claim, source and distinction between
+          Homo sapiens and written history. Manual audit pending with Başak.
+Changed:  index.html, src/app.js, styles/stage.css, context/LEDGER.md,
+          context/PLAN.md and this log. Gold marks the human hairline
+          and its label only. docs/AUDIT.md untouched.
+Time:     ~3 min
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->

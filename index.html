@@ -14,7 +14,7 @@
 <a class="skip" href="#story-text">Skip the animation and read the story</a>
 
 <!-- ── the pinned stage ─────────────────────────────────────────────────── -->
-<div class="rail" role="navigation" aria-label="Chapter rail">
+<div class="rail" aria-hidden="true">
   <ol id="rail-list"></ol>
   <div class="rail-meter" aria-hidden="true"><i id="rail-fill"></i></div>
 </div>
@@ -38,7 +38,7 @@
 
   <footer class="foot">
     <span class="case">Case <span id="case-no"></span></span>
-    <button id="text-toggle" class="ghost" type="button" aria-pressed="false">Read as text</button>
+    <button id="text-toggle" class="ghost" type="button" aria-controls="story-text">Read as text</button>
     <span class="progress"><span id="pct">0</span>%</span>
   </footer>
 </main>
@@ -51,8 +51,10 @@
 <section id="story-text" class="text-route" hidden aria-labelledby="text-title">
   <div class="text-inner">
     <p class="kicker">The same argument, without motion</p>
-    <h2 id="text-title">The 4.5-Billion-Year Clock</h2>
+    <h2 id="text-title" tabindex="-1">The 4.5-Billion-Year Clock</h2>
     <p class="standfirst" id="text-standfirst"></p>
+    <p id="text-anchor"></p>
+    <p id="anchor-source"></p>
     <ol id="text-beats"></ol>
     <dl class="claims" id="text-claims"></dl>
     <p class="sources" id="text-sources"></p>
