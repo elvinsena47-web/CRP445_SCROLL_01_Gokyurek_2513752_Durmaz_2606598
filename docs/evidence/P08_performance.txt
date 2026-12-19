@@ -1,0 +1,26 @@
+P08 performance | 2026-12-19 | PASS
+
+Baseline before edits, localhost:5401, headless Chrome 159.0.8154.107
+Fresh profile, 1440 x 900 CSS pixels, DPR 1, no throttling.
+
+First load from Navigation Timing and Resource Timing (bytes)
+Resource                 encodedBodySize    transferSize
+index.html                         2813            3113
+styles/stage.css                  10845           11145
+src/app.js                        14791           15091
+src/engine.js                      9714           10014
+story.json                         4424            4724
+Total                             42587           44087
+
+Both totals are below 6,000,000 bytes. Chrome's transferSize includes
+an estimated allowance for response headers.
+
+After load, scrollTo advanced from 0 to 5760 px in 360 equal steps,
+one per animation frame. Final scrollY matched the maximum of 5760 px.
+The trace interval included two more frames and lasted 2719.453 ms.
+Of 2561 renderer main-thread RunTask events overlapping the scroll
+marks, the longest took 13.19 ms. PerformanceObserver reported zero
+longtask entries. No task exceeded 100 ms.
+
+node tools/probe.mjs .  |  Check 12 PASS (43 kB of source)
+No runtime changes needed.

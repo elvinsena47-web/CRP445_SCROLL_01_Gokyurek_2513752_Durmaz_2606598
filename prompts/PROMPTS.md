@@ -197,8 +197,11 @@ Prompt:   "Read prompts/P08_performance.md and carry it out exactly. When
 Door:     IDE (Codex in VS Code)
 Asked for: first-load bytes under budget, no long task over 100 ms while
           scrolling; measure before changing anything
-Result:   OUTCOME_PENDING
-Changed:  OUTCOME_PENDING
-Time:     OUTCOME_PENDING
+Result:   PASS. First load measured 42,587 body bytes and 44,087 transfer
+          bytes. The longest main-thread task during a full scroll took
+          13.19 ms. All twelve probe checks passed.
+Changed:  docs/evidence/P08_performance.txt, context/PLAN.md and this log.
+          The baseline met both targets, so app.js and stage.css stayed unchanged.
+Time:     ~2 min
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->
