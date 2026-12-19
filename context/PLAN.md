@@ -16,7 +16,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P00 setup** — SETUP_PROMPT.md authored, interview answered, scaffold approved
 - [x] **P01 spine** — `story.json` with six beats and one claim; no pixels
 - [x] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
-- [ ] **P03 data** — every numeral bound to a claim; audit empty
+- [x] **P03 data** — every numeral bound to a claim; audit empty
 - [ ] **P04 type** — scale, measure, weight, one accent colour
 - [ ] **P05 motion** — what moves, how far, how fast, what never moves
 - [ ] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
@@ -24,7 +24,10 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [ ] **P08 performance** — bytes under budget, no long task over 100 ms
 - [ ] **P09 accessibility** — keyboard path, focus order, contrast, text route
 - [ ] **P10 harden** — break it on purpose; write the recovery files
-- [ ] **P11 package** — twelve checks, receipt, four-minute defence
+- [ ] **P11 package**
+  - [ ] **Before packaging:** the pair redraws the six frames by hand on paper
+        and photographs it; replace `docs/storyboard/P02_storyboard_taslak*.webp`
+        (placeholders, not our hand drawing) with that photo. — twelve checks, receipt, four-minute defence
 
 ## Gates
 
@@ -39,10 +42,9 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-`P03` (Elvin drives, Başak reviews): run `prompts/P03_data.md`. Bind the typed
-numbers in `attrib`/`standfirst` ("45.4 Ma", "six millimetres", "4.54"),
-add the 6.6 mm claim for beat five, and build our rejection (shares not
-summing to 1.000 -> visible error, title and question stay).
+`P04` (driver to agree; door changes to the IDE: Codex in VS Code): run
+`prompts/P04_type.md`. One typeface (system stack), a type scale that works at
+375 px, one accent colour.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.
@@ -63,5 +65,5 @@ Verified in P01: `beatAt(beats, 0.34) = 2`.
 6. **The sub-pixel hairline.** 6.6 mm of a 100 m tape is far below one pixel.
    Any close-up must be labelled as a zoom of a linear scale, never as a new
    scale (the card's trap).
-7. **Typed numbers in `attrib` and `standfirst`.** "1 m of tape = 45.4 Ma"
+7. ~~**Typed numbers in `attrib` and `standfirst`.**~~ Resolved in P03; the audit now refuses them. "1 m of tape = 45.4 Ma"
    and "six millimetres" are printed text, not claims. Bind or reword in P03.

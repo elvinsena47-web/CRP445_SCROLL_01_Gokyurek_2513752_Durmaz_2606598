@@ -79,4 +79,24 @@ Changed:  the "Homo sapiens" label first sat above the band and ran into
           shading comes from data, not from a typed fraction.
 Time:     ~25 min
 
+## 2026-12-19  P03 data
+
+Prompt:   prompts/P03_data.md, unedited draft
+Door:     app (Claude Code desktop)
+Asked for: every numeral on the page bound to a claim; the typed numbers in
+          `attrib`, `standfirst` and the meta description removed; our
+          rejection (shares not summing to 1.000) built and tried
+Result:   added two derived claims (`tape.ma_per_m` 45.4 Ma, `tape.human_mm`
+          6.6 mm) and `{claim.key}` templates for attrib/standfirst, filled
+          through formatClaim(). The engine audit now refuses (a) a typed
+          digit in attrib or standfirst, (b) a beat share that does not match
+          its span, (c) shares not summing to 1.000. Removed "/ 26" and the
+          wrong "last three centimetres" from the markup. Tried the refusal:
+          share 0.14 -> 0.15 gave vectors FAIL, probe 6 and 9 FAIL, and a
+          page with no stage showing title, question and the broken rule
+          (docs/ekran_goruntuleri/04). Restored; all vectors pass.
+Changed:  the first refusal screen left "Case" blank; the case number is
+          now set before refusing.
+Time:     ~30 min
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->

@@ -84,5 +84,18 @@ Undo cost: medium; high after P05.
 
 ---
 
+## 2026-12-19  the refusal lives in the engine audit, not in the page
+
+Chosen:    share/span/sum checks and the "no typed digit in free text" rule
+           are inside `auditClaims()`, which the page, vectors and probe all
+           call. A broken story fails all three at once.
+Rejected:  a check in `app.js` only. It is where the error is shown, but the
+           probe would still pass a broken story, and two validators drift.
+Because:   one rule, one place; we watched one edit (0.14 -> 0.15) fail the
+           page, `vectors.mjs` and probe checks 6 and 9 together.
+Undo cost: low.
+
+---
+
 <!-- At least five by P11, and at least two must be rejections we actually
      wanted to make. -->

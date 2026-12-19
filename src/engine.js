@@ -170,6 +170,30 @@ export function auditClaims(story) {
     }
   }
 
+  // Our rejection rule (P00 answer 7): every beat carries its card share, the
+  // share must equal its span, and the shares must sum to 1.000.
+  let shareSum = 0;
+  for (let i = 0; i < beats.length; i++) {
+    const share = Number(beats[i].share);
+    if (!Number.isFinite(share)) { problems.push(`beat ${i} has no share`); continue; }
+    shareSum += share;
+    if (Math.abs(share - (Number(beats[i].end) - Number(beats[i].start))) > 1e-6) {
+      problems.push(`beat ${i} share ${share} does not match its span`);
+    }
+  }
+  if (Math.abs(shareSum - 1) > 1e-6) {
+    problems.push(`beat shares sum to ${round(shareSum, 6)}, not 1.000`);
+  }
+
+  // Free text may not carry a typed number: digits belong in a {claim.key}
+  // template, which the renderer fills through formatClaim(). The beat lines are
+  // the card's own words and are exempt.
+  for (const [where, txt] of freeText(story)) {
+    if (/\d/.test(String(txt).replace(TEMPLATE, ''))) {
+      problems.push(`${where} has a typed number; use a {claim.key} template`);
+    }
+  }
+
   const claims = story.claims;
   if (!claims || typeof claims !== 'object' || !Object.keys(claims).length) {
     problems.push('story.claims is empty');
@@ -204,7 +228,28 @@ export function collectNumbers(story) {
   for (const b of story.beats || []) {
     for (const c of b.claims || []) out.add(String(c));
   }
+  for (const [, txt] of freeText(story)) {
+    for (const m of String(txt).matchAll(TEMPLATE)) out.add(m[1]);
+  }
   return [...out];
+}
+
+/** A claim reference inside free text: "{tape.ma_per_m}". */
+const TEMPLATE = /\{([a-z0-9_.]+)\}/gi;
+
+/** The free-text fields the page prints besides the card's beat lines. */
+function freeText(story) {
+  const out = [];
+  if (story.standfirst) out.push(['standfirst', story.standfirst]);
+  for (const [i, b] of (story.beats || []).entries()) {
+    if (b.attrib) out.push([`beat ${i} attrib`, b.attrib]);
+  }
+  return out;
+}
+
+/** Fill {claim.key} templates with formatted claims. Unknown keys print "--". */
+export function fillTemplate(text, claims) {
+  return String(text || '').replace(TEMPLATE, (_, k) => formatClaim(claims && claims[k]));
 }
 
 /** A cheap, stable fingerprint of the resolved state, used by check 7. */

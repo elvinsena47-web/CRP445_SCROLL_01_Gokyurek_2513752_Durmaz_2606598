@@ -2,12 +2,14 @@
   "schema": "crp445.scroll/1",
   "case": "01",
   "title": "The 4.5-Billion-Year Clock",
-  "standfirst": "Earth's whole history on one tape, and our species occupies six millimetres of it.",
+  "question": "Where does human history sit on a linear 4.54-billion-year scale?",
+  "standfirst": "Earth's whole history on one linear tape, and our species fits in the last hairline of it.",
   "anchor": "earth.present_share",
   "beats": [
     {
       "id": "b0",
       "name": "Cold open",
+      "share": 0.14,
       "start": 0.0,
       "end": 0.14,
       "line": "One pixel is a million years.",
@@ -16,11 +18,13 @@
       ],
       "scene": {
         "kind": "empty"
-      }
+      },
+      "attrib": "Age of the Earth"
     },
     {
       "id": "b1",
       "name": "The ruler",
+      "share": 0.2,
       "start": 0.14,
       "end": 0.34,
       "line": "A metre of tape on the floor, and a nail at 4.54.",
@@ -30,11 +34,12 @@
       "scene": {
         "kind": "ruler"
       },
-      "attrib": "1 m of tape = 45.4 Ma"
+      "attrib": "{tape.metres} = {earth.age_ma}, so each metre is {tape.ma_per_m}"
     },
     {
       "id": "b2",
       "name": "The first three billion",
+      "share": 0.18,
       "start": 0.34,
       "end": 0.52,
       "line": "Nothing to see. That is the point.",
@@ -45,11 +50,13 @@
         "kind": "shade",
         "from": "earth.age_ma",
         "to": "story.after_first_span_ma"
-      }
+      },
+      "attrib": "Shaded: the first three billion years"
     },
     {
       "id": "b3",
       "name": "The explosion",
+      "share": 0.16,
       "start": 0.52,
       "end": 0.68,
       "line": "Cambrian, in the last hand's width.",
@@ -59,11 +66,13 @@
       "scene": {
         "kind": "shade",
         "from": "cambrian.start_ma"
-      }
+      },
+      "attrib": "Start of the Cambrian"
     },
     {
       "id": "b4",
       "name": "The last six millimetres",
+      "share": 0.18,
       "start": 0.68,
       "end": 0.86,
       "line": "Everything you have heard of fits on a thumbnail.",
@@ -73,11 +82,12 @@
       "scene": {
         "kind": "hairline"
       },
-      "attrib": "Measured, not estimated"
+      "attrib": "{tape.human_mm} of a {tape.metres} tape"
     },
     {
       "id": "b5",
       "name": "Coda",
+      "share": 0.14,
       "start": 0.86,
       "end": 1.0,
       "line": "The tape is not the scale. The scale is the tape.",
@@ -87,7 +97,7 @@
       "scene": {
         "kind": "coda"
       },
-      "attrib": "the whole point"
+      "attrib": "Homo sapiens, not written history"
     }
   ],
   "claims": {
@@ -132,6 +142,20 @@
       "unit": "Ma",
       "digits": 0,
       "source": "Derived: 4,540 Ma minus the 3,000 Ma of the card's beat \"The first three billion\""
+    },
+    "tape.ma_per_m": {
+      "label": "Time per metre of tape",
+      "value": 45.4,
+      "unit": "Ma",
+      "digits": 1,
+      "source": "Derived: 4,540 Ma / 100 m (teaching device on the card)"
+    },
+    "tape.human_mm": {
+      "label": "Homo sapiens on the tape",
+      "value": 6.6,
+      "unit": "mm",
+      "digits": 1,
+      "source": "Derived: 0.300 Ma / 4,540 Ma x 100,000 mm"
     }
   },
   "sources": "IUGS/CGMW 2023 chronostratigraphic chart; Cohen, Finney, Gibbard & Fan, The ICS International Chronostratigraphic Chart, Episodes 36 (2013) 199-204. The 100 m tape is a teaching device, not a measurement of the Earth."

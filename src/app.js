@@ -10,7 +10,7 @@
 
 import {
   beatAt, resolve, clamp01, smoothstep,
-  formatClaim, auditClaims, fixed,
+  formatClaim, auditClaims, fillTemplate,
 } from './engine.js';
 
 const STORY_URL = new URL('../story.json', import.meta.url).href;
@@ -66,7 +66,7 @@ async function boot() {
 
   const problems = auditClaims(story);
   if (problems.length) {
-    fail(new Error('story.json failed the claims audit:\n- ' + problems.join('\n- ')));
+    fail(new Error('story.json was refused: ' + problems.join('; ')), story);
     return;
   }
 
@@ -106,15 +106,18 @@ function fetchJson(url) {
   });
 }
 
-function fail(err) {
+// The refusal (P00 answer 7). The stage is not drawn, no number is printed, and
+// the reader still sees the title, the question and the rule that was broken.
+function fail(err, story) {
   console.error(err);
-  dom.chapter.textContent = 'This page cannot start';
-  dom.lede.textContent =
-    'story.json did not load or did not pass its audit. Open the console, fix the ' +
-    'data, and reload. The page never invents its own numbers.';
+  dom.chapter.textContent = (story && story.title) || 'This page cannot start';
+  dom.lede.textContent = (story && story.question) ||
+    'story.json did not load. The page never invents its own numbers.';
   dom.attrib.textContent = String(err && err.message ? err.message : err);
-  const route = document.getElementById('story-text');
-  if (route) route.hidden = false;
+  dom.attrib.setAttribute('role', 'alert');
+  if (story && dom.caseNo) dom.caseNo.textContent = story.case || '';
+  dom.counter.style.opacity = '0';
+  if (dom.canvas) dom.canvas.hidden = true;
 }
 
 // ── scroll → progress ───────────────────────────────────────────────────────
@@ -188,7 +191,7 @@ function paintText(r) {
     dom.counterUnit.textContent = '';
     dom.counter.style.opacity = '0';
     dom.lede.textContent = beat.line || '';
-    dom.attrib.textContent = beat.attrib || '';
+    dom.attrib.textContent = fillTemplate(beat.attrib, state.story.claims);
     return;
   }
   dom.counter.style.opacity = '1';
@@ -201,7 +204,7 @@ function paintText(r) {
   dom.counterUnit.textContent = claim.unit || '';
 
   dom.lede.textContent = beat.line || '';
-  dom.attrib.textContent = beat.attrib || claim.label || '';
+  dom.attrib.textContent = beat.attrib ? fillTemplate(beat.attrib, state.story.claims) : claim.label || '';
 }
 
 function claimDigits(claim) {
@@ -379,13 +382,18 @@ const SCENES = {
 
 // ── text route ──────────────────────────────────────────────────────────────
 function buildTextRoute(story) {
-  dom.textStandfirst.textContent = story.standfirst || '';
+  dom.textStandfirst.textContent = [story.question, fillTemplate(story.standfirst, story.claims)].filter(Boolean).join(' ');
   dom.textBeats.innerHTML = '';
   for (const b of story.beats) {
     const li = document.createElement('li');
     const t = document.createElement('b');
     t.textContent = b.name;
     li.append(t, document.createTextNode(b.line || ''));
+    if (b.attrib) {
+      const note = document.createElement('small');
+      note.textContent = ' ' + fillTemplate(b.attrib, story.claims);
+      li.append(note);
+    }
     dom.textBeats.append(li);
   }
 
