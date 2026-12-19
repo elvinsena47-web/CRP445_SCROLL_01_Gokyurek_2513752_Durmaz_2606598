@@ -17,7 +17,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P01 spine** — `story.json` with six beats and one claim; no pixels
 - [x] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [x] **P03 data** — every numeral bound to a claim; audit empty
-- [ ] **P04 type** — scale, measure, weight, one accent colour
+- [x] **P04 type** — scale, measure, weight, one accent colour
 - [ ] **P05 motion** — what moves, how far, how fast, what never moves
 - [ ] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
 - [ ] **P07 claim check** — anchor recomputed by hand and compared
@@ -26,7 +26,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [ ] **P10 harden** — break it on purpose; write the recovery files
 - [ ] **P11 package**
   - [ ] **Before packaging:** the pair redraws the six frames by hand on paper
-        and photographs it; replace `docs/storyboard/P02_storyboard_taslak*.webp`
+        and photographs it; replace `docs/storyboard/P02_storyboard_taslak*.webp (three placeholders)`
         (placeholders, not our hand drawing) with that photo. — twelve checks, receipt, four-minute defence
 
 ## Gates
@@ -42,9 +42,9 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-`P04` (driver to agree; door changes to the IDE: Codex in VS Code): run
-`prompts/P04_type.md`. One typeface (system stack), a type scale that works at
-375 px, one accent colour.
+`P05` (IDE door, Codex in VS Code): run `prompts/P05_motion.md`. Decide what
+moves and what never moves; the claim never counts up; reduced motion keeps
+the whole argument.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.
@@ -67,3 +67,5 @@ Verified in P01: `beatAt(beats, 0.34) = 2`.
    scale (the card's trap).
 7. ~~**Typed numbers in `attrib` and `standfirst`.**~~ Resolved in P03; the audit now refuses them. "1 m of tape = 45.4 Ma"
    and "six millimetres" are printed text, not claims. Bind or reword in P03.
+8. **Rail over the band (from P04).** At ~1000 px the chapter rail and its
+   meter cross the band's "Today" label. Fix in P06.

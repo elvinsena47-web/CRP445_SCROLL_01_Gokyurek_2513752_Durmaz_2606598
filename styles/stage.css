@@ -9,21 +9,19 @@
 :root {
   --ink: #F2EDE4;
   --ink-dim: #A9A296;
-  --ink-faint: #6E6A63;
   --stage: #0C0A08;
   --stage-deep: #060504;
   --rule: #2A2622;
   --accent: #D8A24A;
-  --accent-soft: #8A6B33;
-  --alert: #C8563C;
 
   --ease: cubic-bezier(.22, .61, .36, 1);
   --dur: 620ms;
 
-  --step: clamp(0.72rem, 0.55rem + 0.55vw, 1rem);
-  --display: clamp(2.1rem, 1.2rem + 4.6vw, 5.6rem);
-  --lede: clamp(1.02rem, 0.86rem + 0.7vw, 1.46rem);
-  --mono: clamp(0.62rem, 0.55rem + 0.22vw, 0.76rem);
+  --label: clamp(.75rem, .7rem + .2vw, .875rem);
+  --step: clamp(1rem, .95rem + .22vw, 1.125rem);
+  --lede: clamp(1.125rem, .97rem + .72vw, 1.625rem);
+  --figure: clamp(1.25rem, 1rem + 1.2vw, 2.125rem);
+  --display: clamp(2.25rem, 1.3rem + 4.5vw, 5.5rem);
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +36,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--stage-deep);
-  font: var(--step)/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: var(--step)/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow-x: hidden;
   font-kerning: normal;
   font-variant-numeric: tabular-nums;
@@ -112,18 +110,18 @@ body {
 .kicker {
   grid-area: kicker;
   margin: 0;
-  font-size: var(--mono);
-  letter-spacing: .26em;
+  font-size: var(--label);
+  letter-spacing: .15em;
   text-transform: uppercase;
-  color: var(--accent-soft);
+  color: var(--accent);
 }
 
 .chapter {
   grid-area: chapter;
   margin: 0;
   font-size: var(--display);
-  font-weight: 200;
-  line-height: .96;
+  font-weight: 600;
+  line-height: 1.04;
   letter-spacing: -.035em;
   color: var(--ink);
   text-wrap: balance;
@@ -134,15 +132,17 @@ body {
   transition: opacity 240ms var(--ease);
   align-self: end;
   margin: 0 0 .1rem;
-  font-size: clamp(1.1rem, .6rem + 1.6vw, 2rem);
+  font-size: var(--figure);
+  font-weight: 600;
+  white-space: nowrap;
   letter-spacing: -.03em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .counter-unit {
-  font-size: .55em;
+  font-size: max(.75rem, .6em);
   letter-spacing: .08em;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
   margin-left: .28em;
 }
 
@@ -158,7 +158,7 @@ body {
 
 .lede {
   margin: 0;
-  max-width: 32ch;
+  max-width: 38ch;
   font-size: var(--lede);
   line-height: 1.32;
   letter-spacing: -.012em;
@@ -168,10 +168,11 @@ body {
 
 .attrib {
   margin: .7rem 0 0;
-  font-size: var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+  font-size: var(--label);
+  letter-spacing: .015em;
+  max-width: 60ch;
+  text-wrap: pretty;
+  color: var(--ink-dim);
 }
 
 /* ── footer ──────────────────────────────────────────────────────────────── */
@@ -183,10 +184,10 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: var(--mono);
-  letter-spacing: .14em;
+  font-size: var(--label);
+  letter-spacing: .09em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
   border-top: 1px solid var(--rule);
   background: linear-gradient(to top, rgba(6,5,4,.86), rgba(6,5,4,0));
 }
@@ -199,14 +200,14 @@ body {
   background: transparent;
   color: var(--ink-dim);
   font: inherit;
-  letter-spacing: .14em;
+  letter-spacing: .09em;
   text-transform: uppercase;
   padding: .38rem .62rem;
   border-radius: 2px;
   cursor: pointer;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
-.ghost:hover { color: var(--ink); border-color: var(--accent-soft); }
+.ghost:hover { color: var(--ink); border-color: var(--accent); }
 .ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ghost[aria-pressed="true"] { color: var(--stage); background: var(--accent); border-color: var(--accent); }
 
@@ -224,11 +225,11 @@ body {
 }
 .rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .42rem; }
 .rail li {
-  font-size: .5rem;
-  letter-spacing: .18em;
+  font-size: var(--label);
+  letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--ink-faint);
-  opacity: .35;
+  color: var(--ink-dim);
+  opacity: .85;
   transition: opacity .4s var(--ease), color .4s var(--ease);
   white-space: nowrap;
 }
@@ -263,11 +264,11 @@ body {
 .text-route h2 {
   margin: .4rem 0 1rem;
   font-size: clamp(1.9rem, 1rem + 3.4vw, 3.2rem);
-  font-weight: 200;
+  font-weight: 600;
   letter-spacing: -.03em;
   line-height: 1.02;
 }
-.standfirst { color: var(--ink-dim); font-size: 1.06rem; max-width: 52ch; }
+.standfirst { color: var(--ink-dim); font-size: var(--lede); max-width: 52ch; }
 .text-route ol { margin: 2.2rem 0; padding-left: 1.1rem; display: grid; gap: 1.15rem; }
 .text-route li { color: var(--ink-dim); max-width: 58ch; }
 .text-route li b { display: block; color: var(--ink); font-weight: 600; letter-spacing: .01em; }
@@ -278,12 +279,12 @@ body {
   gap: .6rem 1rem;
   padding: .55rem 0;
   border-top: 1px solid var(--rule);
-  font-size: .92rem;
+  font-size: var(--step);
 }
-.claims dt { color: var(--ink-faint); letter-spacing: .04em; }
+.claims dt { color: var(--ink-dim); letter-spacing: .04em; }
 .claims dd { margin: 0; color: var(--ink); }
-.claims dd em { color: var(--ink-faint); font-style: normal; display: block; font-size: .82rem; }
-.sources { color: var(--ink-faint); font-size: .8rem; line-height: 1.6; max-width: 60ch; }
+.claims dd em { color: var(--ink-dim); font-style: normal; display: block; font-size: var(--label); }
+.sources { color: var(--ink-dim); font-size: var(--label); line-height: 1.6; max-width: 60ch; }
 
 /* ── reduced motion: the stage becomes a normal page ────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -299,8 +300,10 @@ body {
 @media (max-width: 640px) {
   .caption { width: calc(100% - 2.2rem); bottom: 5.4rem; }
   .lede { max-width: 100%; }
-  .rail li { display: none; }
-  .rail li[data-here="true"] { display: block; }
+  .masthead { grid-template-areas: "kicker counter" "chapter chapter"; gap: .8rem .4rem; align-items: center; }
+  .kicker { letter-spacing: .08em; }
+  .rail ol { display: none; }
+  .claims div { grid-template-columns: 1fr; gap: .2rem; }
   .foot .case { display: none; }
 }
 

@@ -1,6 +1,6 @@
 # P02 çizim rehberi: sitede ne varsa kâğıtta o
 
-Son güncelleme: 2026-12-19, P03 sonrası. Site değişirse bu dosya güncellenir ve
+Son güncelleme: 2026-12-19, P04 sonrası. Site değişirse bu dosya güncellenir ve
 değişen satır **DEĞİŞTİ** diye işaretlenir.
 
 ## Kâğıt düzeni
@@ -37,7 +37,9 @@ değişen satır **DEĞİŞTİ** diye işaretlenir.
   (vakanın tuzağı).
 - Harita, fotoğraf, süs ekleme. Tek yazı tipi.
 
-## Henüz kesin olmayanlar
+## Renk ve yazı (P04'te kesinleşti)
 
-- **Çizgi rengi:** sitede şimdilik turuncu-altın. P04'te tek vurgu rengi
-  seçilecek; kırmızı seçilirse kırmızı çiz.
+- **Çizgi rengi: turuncu-altın** (sitede `#D8A24A`). Kırmızı değil. Sağ üstteki
+  büyük sayılar da bu renkte. Başka renk kullanma; geri kalan her şey kurşun
+  kalem/siyah.
+- Başlıklar kalın, düz harf (tek yazı tipi). Elle çizimde bunun önemi yok.

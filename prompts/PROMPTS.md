@@ -99,4 +99,24 @@ Changed:  the first refusal screen left "Case" blank; the case number is
           now set before refusing.
 Time:     ~30 min
 
+## 2026-12-19  P04 type
+
+Prompt:   "Read prompts/P04_type.md and carry it out exactly." (draft unedited)
+Door:     IDE (Codex in VS Code)
+Asked for: one type system (system font stack), a scale that works at
+          375 px, one accent colour
+Result:   Codex changed only `styles/stage.css`: system font stack (one
+          typeface), a five-step scale (label, step, lede, figure,
+          display) with clamp(), weight 600 for display, one accent
+          (#D8A24A; removed --accent-soft, --alert, --ink-faint), and a
+          375 px masthead with the figure beside the kicker. It did NOT fill
+          this entry or tick PLAN, although the prompt said to; done by
+          Claude Code (app) afterwards. Checked: vectors pass, probe 12/12,
+          no horizontal scroll at 375 px.
+Changed:  next time, say "fill the outcome in prompts/PROMPTS.md" as the
+          last numbered step, not inside "Done when". Found for P06: the
+          larger chapter rail now sits on the band's right end at ~1000 px
+          ("Today" is crossed by the rail meter).
+Time:     ~10 min
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->
