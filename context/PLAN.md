@@ -20,14 +20,15 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P04 type** — scale, measure, weight, one accent colour
 - [x] **P05 motion** — what moves, how far, how fast, what never moves
 - [x] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures per width
-- [ ] **P07 claim check** — anchor recomputed by hand and compared
+- [x] **P07 claim check** — anchor recomputed by hand and compared
 - [ ] **P08 performance** — bytes under budget, no long task over 100 ms
 - [ ] **P09 accessibility** — keyboard path, focus order, contrast, text route
 - [ ] **P10 harden** — break it on purpose; write the recovery files
-- [ ] **P11 package**
-  - [ ] **Before packaging:** the pair redraws the six frames by hand on paper
-        and photographs it; replace `docs/storyboard/P02_storyboard_taslak*.webp (three placeholders)`
-        (placeholders, not our hand drawing) with that photo. — twelve checks, receipt, four-minute defence
+- [ ] **P11 package** — twelve checks, receipt, four-minute defence
+  - [x] **Before packaging:** hand-drawn storyboard photographed on
+        19.12.2026 (`docs/storyboard/P06_storyboard_el_cizimi_defter.webp`);
+        placeholders removed. Redraw only if a frame changes after P07
+        (see `docs/storyboard/CIZIM_REHBERI.md`).
 
 ## Gates
 
@@ -42,7 +43,9 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-P06 probe PASS. Next, run `prompts/P07_claimcheck.md`.
+`P08` (IDE door, Codex in VS Code): run `prompts/P08_performance.md`. Measure
+first-load bytes and the longest task while scrolling; change only what the
+measurement says.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.

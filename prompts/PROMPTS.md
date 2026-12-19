@@ -171,4 +171,34 @@ Changed:  src/app.js, styles/stage.css, docs/screenshots/P06_*.png (twelve
           captures), context/PLAN.md, prompts/PROMPTS.md
 Time:     About three minutes
 
+## 2026-12-19  P07 claim check
+
+Prompt:   none for the arithmetic: done by hand by both of us in the
+          notebook (prompts/P07_claimcheck.md says the agent must not
+          compute). Claude Code (app) only typed it into docs/HANDCHECK.md
+          and compared it with the page.
+Door:     by hand; recording in the app
+Asked for: two methods, two people, one number, compared with the card and
+          the page
+Result:   Elvin (ratio) and Başak (via the 100 m tape) both got
+          0.006607929515 %, rounded 0.0066 %, equal to the card and to the
+          printed value. Same notebook page holds the hand-drawn P06
+          storyboard (8 cm strips), which replaced the placeholder images.
+Changed:  Claude Code checked the arithmetic and the 8 cm drawing sizes
+          (0.8 / 5.29 / 0.95 cm), all correct; flagged that Başak's step 1
+          reads like "100 × 100" in the notebook (result written is right).
+Time:     ~40 min by hand
+
+## 2026-12-19  P08 performance
+
+Prompt:   "Read prompts/P08_performance.md and carry it out exactly. When
+          you finish, fill the outcome of the P08 entry in
+          prompts/PROMPTS.md and tick P08 in context/PLAN.md."
+Door:     IDE (Codex in VS Code)
+Asked for: first-load bytes under budget, no long task over 100 ms while
+          scrolling; measure before changing anything
+Result:   OUTCOME_PENDING
+Changed:  OUTCOME_PENDING
+Time:     OUTCOME_PENDING
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->

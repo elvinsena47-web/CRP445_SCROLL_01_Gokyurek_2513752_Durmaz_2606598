@@ -1,55 +1,57 @@
 # docs/HANDCHECK.md
 
-<!--
-THE INDEPENDENT CALCULATION. Two people, two methods, one number. This is the
-file that turns "we built a page" into "we can defend a measurement".
-
-Rules: no calculator you did not write down, no copy from the card, no rounding
-before the last line. If the answer disagrees with the card, say so and keep the
-arithmetic — that is a finding, not a failure.
-
-Do this in P07. Do it before the demo, not during it.
--->
+The independent calculation. Two people, two methods, one number. Worked by
+hand in our notebook on 19.12.2026 (photo: `docs/evidence/P07_handcheck_defter.webp`;
+legible copy: `docs/storyboard/P06_P07_dijital_kopya.webp`). Typed here by
+Claude Code from the notebook; the arithmetic is ours.
 
 ## The claim under test
 
 `earth.present_share` = `0.0066` `%`
 
-Printed on the page as: **RENDERED_FORM**
+Printed on the page as: **0.0066 %** (Coda, top right; and in the text route's
+claims table)
 
-## Person A — the arithmetic
+## Person A: Elvin Sena Gökyürek, direct calculation
 
 | step | expression | value | unit |
 |---|---|---|---|
-| 1 | INPUT_ONE | | |
-| 2 | INPUT_TWO | | |
-| 3 | the division or multiplication | | |
-| 4 | rounded to 4 | | |
+| 1 | age of Homo sapiens | 0.300 | Ma |
+| 2 | age of the Earth | 4,540 | Ma |
+| 3 | 0.300 ÷ 4,540 = 0.00006607929515; × 100 | 0.006607929515 | % |
+| 4 | rounded to 4 decimal places | 0.0066 | % |
 
-Method: CALCULATOR_OR_PAPER. Date: DATE.
+Method: calculator. Date: 19.12.2026.
 
-## Person B — a second method
+## Person B: Başak Durmaz, tape calculation (a different route)
 
 | step | what you did differently | value | unit |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | tape length in mm: 100 m × 1,000 | 100,000 | mm |
+| 2 | years per mm: 4,540,000,000 ÷ 100,000 | 45,400 | years/mm |
+| 3 | Homo sapiens on the tape: 300,000 ÷ 45,400 | 6.607929515 | mm |
+| 4 | share of the tape: 6.607929515 ÷ 100,000 × 100 | 0.006607929515 | % |
+| 5 | rounded to 4 decimal places | 0.0066 | % |
 
-Method: SPREADSHEET / MENTAL / DIFFERENT FORMULA. Date: DATE.
+Method: calculator, via the tape instead of the ratio. Date: 19.12.2026.
+
+Note: in the notebook, step 1 reads like "100 × 100"; the result written
+(100,000 mm) is the one for 100 × 1,000, which is correct.
 
 ## The comparison
 
 | | value | differs from the card by |
 |---|---|---|
 | the card | 0.0066 | — |
-| person A | | |
-| person B | | |
+| person A | 0.0066 (0.006607929515 unrounded) | 0 |
+| person B | 0.0066 (0.006607929515 unrounded) | 0 |
 
-If A and B agree with each other but not with the card, the card's definition is
-probably narrower or wider than yours. Write down which, in one sentence:
-
-DEFINITION_NOTE
+A and B agree with each other and with the card. Definition note: the card
+calls this "human history", but the input is the first appearance of Homo
+sapiens (0.300 Ma), not written history. On our definition the number is
+correct; on a historian's (about 5,000 years of writing) it would be about
+sixty times smaller. That is why the page says "Homo sapiens, not written
+history" in the coda.
 
 ## What the page must show
 
@@ -57,10 +59,11 @@ DEFINITION_NOTE
 - the unit: `%`
 - the source line: `CGMW 2023 chart; Homo sapiens 0.300 Ma against 4,540 Ma`
 
-If the page shows anything else, the page is wrong, not the hand check.
+Checked on 19.12.2026 at `localhost:5401`: the coda prints `0.0066 %`, and
+the text route prints the same value, unit and source line.
 
 ## The consequence, in one sentence
 
-Why does this number matter to the question on the card?
-
-CONSEQUENCE_SENTENCE
+On a 100-metre tape of Earth's history, Homo sapiens occupies about 6.6 mm,
+0.0066 % of the total length: everything we call human fits in the last
+thumbnail of a linear scale.
