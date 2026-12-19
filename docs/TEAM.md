@@ -10,29 +10,25 @@ person's performance.
 
 | | name | student ID | GitHub handle |
 |---|---|---|---|
-| A | GÖKYÜREK, Elvin Sena | 2513752 | |
-| B | DURMAZ, Başak | 2606598 | |
+| A | GÖKYÜREK, Elvin Sena | 2513752 | elvinsena47-web |
+| B | DURMAZ, Başak | 2606598 | basakdrmz04-ai |
 
 ## Roles
 
 | phase | driver (writes) | reviewer (reads the diff) |
 |---|---|---|
-| P00 setup | Elvin | Başak |
-| (P01-P03) | Elvin (app door) | Başak |
-| (P04-P06, P08, P09 code) | Elvin (IDE door, Codex) | Başak |
-| (P09 audit) | Başak, by hand | Elvin |
-| (P07) | Elvin and Başak, by hand | each other |
-| P01 spine | | |
-| P02 stage | | |
-| P03 data | | |
-| P04 type | | |
-| P05 motion | | |
-| P06 craft | | |
-| P07 claim check | | |
-| P08 performance | | |
-| P09 accessibility | | |
-| P10 harden | | |
-| P11 package | | |
+| P00 setup | Elvin (app door) | Başak |
+| P01 spine | Elvin (app door) | Başak |
+| P02 stage | Elvin (app door) | Başak |
+| P03 data | Elvin (app door) | Başak |
+| P04 type | Elvin (IDE door, Codex) | Başak |
+| P05 motion | Elvin (IDE door, Codex) | Başak |
+| P06 craft | Elvin (IDE door, Codex) | Başak |
+| P07 claim check | Elvin and Başak, by hand, two methods | each other |
+| P08 performance | Elvin (IDE door, Codex) | Başak |
+| P09 accessibility | Elvin (IDE door, Codex); audit by Başak, by hand | Başak (code); Elvin (audit) |
+| P10 harden | Başak (IDE door) | Elvin |
+| P11 package | Başak (IDE door) | Elvin |
 
 The rotation is not a formality: the person who did **not** write a phase runs
 its gate. If both names are on every phase and neither reviewed, say so honestly
@@ -42,9 +38,9 @@ its gate. If both names are on every phase and neither reviewed, say so honestly
 
 | door | phases | which agent tool |
 |---|---|---|
-| IDE | P04-P11 (planned) | Codex in VS Code |
+| IDE | P04-P06, P08, P09, P10-P11 (planned) | Codex in VS Code |
 | CLI | | |
-| app | P00-P03 (planned) | Claude Code desktop app |
+| app | P00-P03 | Claude Code desktop app |
 
 At least two doors, each for at least three phases. Write the phases, not the
 word "yes".
