@@ -109,9 +109,11 @@ Result:   Codex changed only `styles/stage.css`: system font stack (one
           typeface), a five-step scale (label, step, lede, figure,
           display) with clamp(), weight 600 for display, one accent
           (#D8A24A; removed --accent-soft, --alert, --ink-faint), and a
-          375 px masthead with the figure beside the kicker. It did NOT fill
-          this entry or tick PLAN, although the prompt said to; done by
-          Claude Code (app) afterwards. Checked: vectors pass, probe 12/12,
+          375 px masthead with the figure beside the kicker. We recorded this
+          entry while Codex was still running (it worked 7 min 25 s); it
+          then finished, added the outcome line below and committed it as
+          9d6d9d2 "P04 type". Lesson: wait for Codex's own summary before
+          reviewing. Checked: vectors pass, probe 12/12,
           no horizontal scroll at 375 px. Codex completed verification and
           saved both opening frames in docs/screenshots/P04_375.png and
           docs/screenshots/P04_1440.png. Checks 11 and 12 passed again.
