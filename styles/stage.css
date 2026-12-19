@@ -62,7 +62,7 @@ body {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 36rem;
+  min-height: 34rem;
   overflow: clip;
   background:
     radial-gradient(120% 85% at 50% 12%, #191410 0%, var(--stage) 46%, var(--stage-deep) 100%);
@@ -215,14 +215,13 @@ body {
   position: fixed;
   z-index: 20;
   right: clamp(.55rem, 1.4vw, 1.2rem);
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: 5rem;
   display: grid;
   gap: .5rem;
   justify-items: end;
   pointer-events: none;
 }
-.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .42rem; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: none; gap: .42rem; }
 .rail li {
   font-size: var(--label);
   letter-spacing: .06em;
@@ -296,13 +295,30 @@ body {
   .text-route { display: block; }
 }
 
+/* Reserve a separate column for chapter names when there is room. */
+@media (min-width: 72rem) and (min-height: 44rem) {
+  #scene { width: calc(100% - 15rem); }
+  .rail { top: 50%; bottom: auto; transform: translateY(-50%); }
+  .rail ol { display: grid; text-align: right; }
+  body.opening .caption { left: calc((100% - 15rem) * .08); }
+}
+
+.opening :is(.rail, .masthead, .attrib) { display: none; }
+.opening .foot:not(:focus-within) { opacity: 0; pointer-events: none; }
+.opening .caption {
+  inset: calc(47% + 1.5rem) 8% auto;
+  width: auto;
+}
+.opening .lede { font-size: clamp(1.6rem, 4vw, 4rem); text-wrap: balance; }
+
 /* ── small screens: keep the type, drop the ornament ────────────────────── */
 @media (max-width: 640px) {
-  .caption { width: calc(100% - 2.2rem); bottom: 5.4rem; }
+  .caption { width: calc(100% - 2.2rem); bottom: 4.5rem; }
   .lede { max-width: 100%; }
   .masthead { grid-template-areas: "kicker counter" "chapter chapter"; gap: .8rem .4rem; align-items: center; }
   .kicker { letter-spacing: .08em; }
-  .rail ol { display: none; }
+  .foot { justify-content: space-between; padding-block: .6rem; }
+  .counter { margin: 0; }
   .claims div { grid-template-columns: 1fr; gap: .2rem; }
   .foot .case { display: none; }
 }

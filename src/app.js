@@ -150,6 +150,7 @@ function draw() {
 
 function applyBeat(r) {
   const beat = state.beats[r.index];
+  document.body.classList.toggle('opening', beat.scene?.kind === 'empty');
   dom.chapter.textContent = beat.name;
   [...dom.railList.children].forEach((li, i) => {
     li.dataset.here = String(i === r.index);
@@ -188,7 +189,7 @@ function resize() {
   if (state.textMode || reduced.matches) return;
   const c = dom.canvas;
   if (!c) return;
-  const w = state.stage.clientWidth;
+  const w = c.clientWidth;
   const h = state.stage.clientHeight;
   state.dpr = Math.min(2.5, window.devicePixelRatio || 1);
   c.width = Math.round(w * state.dpr);
@@ -228,7 +229,7 @@ function bandGeometry(w, h) {
   const x0 = Math.round(w * 0.08);
   const x1 = Math.round(w * 0.92);
   const bh = Math.max(14, Math.round(h * 0.035));
-  const y = Math.round(h * 0.56);
+  const y = Math.round(h * 0.47);
   return { x0, x1, y, bh, len: x1 - x0 };
 }
 
@@ -258,7 +259,7 @@ function drawBand(g, geo, story) {
   g.textAlign = 'left';
   g.fillText(formatClaim(story.claims['earth.age_ma']) + ' ago', geo.x0, geo.y + geo.bh / 2 + 10);
   g.textAlign = 'right';
-  g.fillText('Today', geo.x1, geo.y + geo.bh / 2 + 10);
+  g.fillText('Today', geo.x1 - 8, geo.y + geo.bh / 2 + 10);
   g.textAlign = 'left';
 }
 
@@ -293,9 +294,11 @@ function hairline(g, geo, story, label) {
 
 // ── six scenes, one band. Every one is data-driven and safe at any size.
 const SCENES = {
-  // Beat 1: the empty band. The whole of Earth's history, nothing marked.
-  empty(g, { w, h, story }) {
-    drawBand(g, bandGeometry(w, h), story);
+  // Open with just the full length of the scale.
+  empty(g, { w, h }) {
+    const geo = bandGeometry(w, h);
+    g.fillStyle = gold();
+    g.fillRect(geo.x0, geo.y, geo.len, 1);
   },
 
   // Beat 2: the same band read as a tape, one tick per metre.

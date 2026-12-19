@@ -19,7 +19,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P03 data** — every numeral bound to a claim; audit empty
 - [x] **P04 type** — scale, measure, weight, one accent colour
 - [x] **P05 motion** — what moves, how far, how fast, what never moves
-- [ ] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
+- [x] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures per width
 - [ ] **P07 claim check** — anchor recomputed by hand and compared
 - [ ] **P08 performance** — bytes under budget, no long task over 100 ms
 - [ ] **P09 accessibility** — keyboard path, focus order, contrast, text route
@@ -42,7 +42,7 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-P05 probe check 10 PASS. Next, run `prompts/P06_craft.md`.
+P06 probe PASS. Next, run `prompts/P07_claimcheck.md`.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.
@@ -65,5 +65,5 @@ Verified in P01: `beatAt(beats, 0.34) = 2`.
    scale (the card's trap).
 7. ~~**Typed numbers in `attrib` and `standfirst`.**~~ Resolved in P03; the audit now refuses them. "1 m of tape = 45.4 Ma"
    and "six millimetres" are printed text, not claims. Bind or reword in P03.
-8. **Rail over the band (from P04).** At ~1000 px the chapter rail and its
-   meter cross the band's "Today" label. Fix in P06.
+8. ~~**Rail over the band (from P04).**~~ Resolved in P06. At 1000 px
+   only the meter remains, below the band and clear of "Today".

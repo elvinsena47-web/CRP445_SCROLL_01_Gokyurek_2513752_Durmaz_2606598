@@ -157,8 +157,12 @@ Prompt:   "Read prompts/P06_craft.md and carry it out exactly. Also fix the
 Door:     IDE (Codex in VS Code)
 Asked for: composition and rhythm at 320 px and 1440 px, six captures each,
           one moment of restraint, the rail/band overlap fixed
-Result:   OUTCOME_PENDING
-Changed:  OUTCOME_PENDING
-Time:     OUTCOME_PENDING
+Result:   All twelve probe checks passed. The cold open shows one hairline
+          and a sentence. Chrome showed no horizontal overflow across all
+          six beats at 320 × 568. At 1000 × 750 the meter cleared the band
+          by 65 px horizontally. At 1440 × 900 the rail has its own column.
+Changed:  src/app.js, styles/stage.css, docs/screenshots/P06_*.png (twelve
+          captures), context/PLAN.md, prompts/PROMPTS.md
+Time:     About three minutes
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->
