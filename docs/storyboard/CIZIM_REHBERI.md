@@ -6,6 +6,11 @@ değişen satır **DEĞİŞTİ** diye işaretlenir.
 Elle çizilmiş hali: `P06_storyboard_el_cizimi_defter.webp` (defter, 19.12.2026).
 Okunaklı kopyası: `P06_P07_dijital_kopya.webp`.
 
+**Karar (2026-12-19):** El çizimi P06 halini gösteriyor ve öyle kalıyor. P09'da
+renk değişti (turuncu yalnız insan çizgisinde). Storyboard bir plan belgesi;
+sonradan değişen şey context/LEDGER.md'de (P09) kayıtlı. Aşağıdaki DEĞİŞTİ
+satırları sitenin bugünkü halini anlatır, çizimi değil.
+
 ## Kâğıt düzeni
 
 - 2 satır × 3 kutu.
