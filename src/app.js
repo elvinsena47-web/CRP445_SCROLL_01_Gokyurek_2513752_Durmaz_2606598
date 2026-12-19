@@ -9,7 +9,7 @@
 //      fallback bolted on at the end; it is the same story, printed.
 
 import {
-  beatAt, resolve, clamp01, smoothstep,
+  resolve, clamp01, smoothstep,
   formatClaim, auditClaims, fillTemplate,
 } from './engine.js';
 
@@ -45,7 +45,6 @@ const state = {
   beats: [],
   progress: 0,
   lastIndex: -1,
-  shownValue: 0,
   textMode: false,
   dpr: 1,
   w: 0,
@@ -72,15 +71,11 @@ async function boot() {
 
   state.story = story;
   state.beats = story.beats;
-  state.shownValue = Number(story.claims[story.anchor].value);
-  dom.counterUnit.textContent = story.claims[story.anchor].unit || '';
-
   document.title = `${story.title} — CRP445 Long Scroll`;
   if (dom.caseNo) dom.caseNo.textContent = story.case;
   buildTextRoute(story);
   buildRail(story);
 
-  dom.counterUnit.textContent = story.claims[story.anchor].unit || '';
   dom.toggle.addEventListener('click', () => setTextMode(!state.textMode));
   dom.textBack.addEventListener('click', () => setTextMode(false));
 
@@ -95,8 +90,6 @@ async function boot() {
   window.addEventListener('keydown', onKey);
 
   resize();
-  onScroll();
-  requestAnimationFrame(tick);
 }
 
 function fetchJson(url) {
@@ -122,12 +115,14 @@ function fail(err, story) {
 
 // ── scroll → progress ───────────────────────────────────────────────────────
 function onScroll() {
+  if (state.textMode || reduced.matches) return;
   const spacer = document.querySelector('.spacer');
   const top = window.scrollY;
   const travel = Math.max(1, spacer.offsetHeight - window.innerHeight);
   state.progress = clamp01(top / travel);
   dom.railFill.style.height = (state.progress * 100).toFixed(2) + '%';
   dom.pct.textContent = Math.round(state.progress * 100);
+  draw();
 }
 
 function onKey(e) {
@@ -140,16 +135,7 @@ function onKey(e) {
   const travel = Math.max(1, spacer.offsetHeight - window.innerHeight);
   const next = state.lastIndex + jump;
   const beat = state.beats[Math.min(state.beats.length - 1, Math.max(0, next))];
-  if (beat) window.scrollTo({ top: beat.start * travel, behavior: 'smooth' });
-}
-
-// ── the render loop ─────────────────────────────────────────────────────────
-let raf = 0;
-function tick() {
-  raf = requestAnimationFrame(tick);
-  if (state.textMode || !state.story) return;
-  if (reduced.matches) return;
-  draw();
+  if (beat) window.scrollTo({ top: beat.start * travel, behavior: 'auto' });
 }
 
 function draw() {
@@ -157,9 +143,9 @@ function draw() {
   if (r.index !== state.lastIndex) {
     state.lastIndex = r.index;
     applyBeat(r);
+    paintText(r);
   }
   renderScene(r);
-  paintText(r);
 }
 
 function applyBeat(r) {
@@ -168,14 +154,6 @@ function applyBeat(r) {
   [...dom.railList.children].forEach((li, i) => {
     li.dataset.here = String(i === r.index);
   });
-  dom.chapter.animate
-    ? dom.chapter.animate(
-        [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 520, easing: 'cubic-bezier(.22,.61,.36,1)' })
-    : null;
-  if (beat.claims && beat.claims.length) {
-    dom.counterUnit.textContent = state.story.claims[beat.claims[0]].unit || '';
-  }
 }
 
 function paintText(r) {
@@ -199,34 +177,15 @@ function paintText(r) {
   // A printed number is not an animation. It appears, exactly, and stays put.
   // Motion belongs to the scene; a number caught mid-tween is a number that is
   // wrong, and this page is not allowed to print a wrong number, ever.
-  state.shownValue = Number(claim.value);
-  dom.counterValue.textContent = formatNumber(state.shownValue, claimDigits(claim));
+  dom.counterValue.textContent = formatClaim({ ...claim, unit: '' });
   dom.counterUnit.textContent = claim.unit || '';
 
   dom.lede.textContent = beat.line || '';
   dom.attrib.textContent = beat.attrib ? fillTemplate(beat.attrib, state.story.claims) : claim.label || '';
 }
 
-function claimDigits(claim) {
-  if (Number.isInteger(claim.digits)) return claim.digits;
-  return autoDigits(Number(claim.value));
-}
-
-function autoDigits(n) {
-  const a = Math.abs(n);
-  if (a >= 100) return 0;
-  if (a >= 10) return 1;
-  if (a >= 1) return 2;
-  return 3;
-}
-
-function formatNumber(v, digits) {
-  const [whole, frac] = v.toFixed(digits).split('.');
-  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') + (frac ? '.' + frac : '');
-}
-
-// ── canvas ──────────────────────────────────────────────────────────────────
 function resize() {
+  if (state.textMode || reduced.matches) return;
   const c = dom.canvas;
   if (!c) return;
   const w = state.stage.clientWidth;
@@ -236,7 +195,7 @@ function resize() {
   c.height = Math.round(h * state.dpr);
   state.w = w;
   state.h = h;
-  if (state.story) draw();
+  onScroll();
 }
 
 function renderScene(r) {
@@ -250,7 +209,7 @@ function renderScene(r) {
   const scene = beat.scene || { kind: 'empty' };
   const fn = SCENES[scene.kind] || SCENES.empty;
   try {
-    fn(g, { w: state.w, h: state.h, r, scene, story: state.story, t: performance.now() / 1000 });
+    fn(g, { w: state.w, h: state.h, r, scene, story: state.story });
   } catch (err) {
     // A broken scene must not take the page down with it.
     console.warn('scene error', scene.kind, err);
@@ -303,12 +262,12 @@ function drawBand(g, geo, story) {
   g.textAlign = 'left';
 }
 
-/** Shade the band between two "Ma ago" moments, growing in with the beat. */
-function shade(g, geo, story, fromMa, toMa, grow, colour) {
+/** Shade the band between two "Ma ago" moments at their full extent. */
+function shade(g, geo, story, fromMa, toMa, colour) {
   const a = xAgo(geo, story, fromMa);
   const b = xAgo(geo, story, toMa);
   g.fillStyle = colour;
-  g.fillRect(a, geo.y - geo.bh / 2, (b - a) * grow, geo.bh);
+  g.fillRect(a, geo.y - geo.bh / 2, b - a, geo.bh);
 }
 
 /** The hairline: drawn one pixel wide, which is far wider than its true width. */
@@ -357,12 +316,12 @@ const SCENES = {
   },
 
   // Beat 3 and 4: shade a span named by two claims (Ma ago, from and to).
-  shade(g, { w, h, r, scene, story }) {
+  shade(g, { w, h, scene, story }) {
     const geo = bandGeometry(w, h);
     drawBand(g, geo, story);
     const from = claimValue(story, scene.from);
     const to = scene.to ? claimValue(story, scene.to) : 0;
-    shade(g, geo, story, from, to, smoothstep(Math.min(1, r.local * 2)), ink(0.28));
+    shade(g, geo, story, from, to, ink(0.28));
   },
 
   // Beat 5: the hairline, labelled, at the true position of 0.30 Ma ago.
@@ -427,6 +386,7 @@ function buildRail(story) {
 
 // ── text mode ───────────────────────────────────────────────────────────────
 function setTextMode(on, opts = {}) {
+  on = on || reduced.matches;
   state.textMode = on;
   dom.toggle.setAttribute('aria-pressed', String(on));
   dom.toggle.textContent = on ? 'Read as scroll' : 'Read as text';
@@ -435,14 +395,14 @@ function setTextMode(on, opts = {}) {
   const spacer = document.querySelector('.spacer');
   if (spacer) spacer.style.display = on ? 'none' : '';
   if (on && opts.scroll !== false) {
-    dom.textRoute.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    dom.textRoute.scrollIntoView({ behavior: 'auto', block: 'start' });
   } else if (!on) {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    onScroll();
+    resize();
   }
 }
 
 function onMotionPreference() {
-  if (reduced.matches) setTextMode(true, { scroll: false });
+  if (reduced.matches && !state.textMode) setTextMode(true);
   else resize();
 }

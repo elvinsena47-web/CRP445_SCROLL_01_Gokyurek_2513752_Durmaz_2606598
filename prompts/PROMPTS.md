@@ -132,8 +132,12 @@ Prompt:   "Read prompts/P05_motion.md and carry it out exactly. When you
 Door:     IDE (Codex in VS Code)
 Asked for: what moves, how far, how fast; what never moves; no count-up on
           the claim; reduced motion keeps the argument
-Result:   OUTCOME_PENDING
-Changed:  OUTCOME_PENDING
-Time:     OUTCOME_PENDING
+Result:   PASS on probe check 10 and all other checks. All vectors pass.
+          Fixed spans and exact anchor, no zoom. A simulated DOM test
+          covered both scroll directions and reduced motion at startup
+          and on preference change.
+Changed:  src/app.js, styles/stage.css, context/LEDGER.md, context/PLAN.md,
+          prompts/PROMPTS.md
+Time:     About two minutes
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->

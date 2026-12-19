@@ -18,7 +18,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
 - [x] **P03 data** — every numeral bound to a claim; audit empty
 - [x] **P04 type** — scale, measure, weight, one accent colour
-- [ ] **P05 motion** — what moves, how far, how fast, what never moves
+- [x] **P05 motion** — what moves, how far, how fast, what never moves
 - [ ] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
 - [ ] **P07 claim check** — anchor recomputed by hand and compared
 - [ ] **P08 performance** — bytes under budget, no long task over 100 ms
@@ -42,9 +42,7 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-`P05` (IDE door, Codex in VS Code): run `prompts/P05_motion.md`. Decide what
-moves and what never moves; the claim never counts up; reduced motion keeps
-the whole argument.
+P05 probe check 10 PASS. Next, run `prompts/P06_craft.md`.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.

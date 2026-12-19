@@ -97,5 +97,20 @@ Undo cost: low.
 
 ---
 
+## 2026-12-19  P05 motion on a fixed linear scale
+
+Chosen:    Keep the band, endpoints, shaded boundaries and hairline fixed at
+           each viewport size. The anchor appears in full without a tween or
+           fade. No zoom. Ruler ticks appear in place from left to right over
+           the first two thirds of the ruler beat, reversing with scroll.
+           The meter follows scroll directly. Reduced motion opens the full
+           text route with every beat, claim and source.
+Rejected:  Growing the shaded spans as the reader scrolls.
+Because:   A reader stopping halfway would see a shorter interval than the
+           caption describes.
+Undo cost: low.
+
+---
+
 <!-- At least five by P11, and at least two must be rejections we actually
      wanted to make. -->

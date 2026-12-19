@@ -129,7 +129,6 @@ body {
 
 .counter {
   grid-area: counter;
-  transition: opacity 240ms var(--ease);
   align-self: end;
   margin: 0 0 .1rem;
   font-size: var(--figure);
@@ -230,7 +229,6 @@ body {
   text-transform: uppercase;
   color: var(--ink-dim);
   opacity: .85;
-  transition: opacity .4s var(--ease), color .4s var(--ease);
   white-space: nowrap;
 }
 .rail li[data-here="true"] { opacity: 1; color: var(--accent); }
@@ -288,6 +286,8 @@ body {
 
 /* ── reduced motion: the stage becomes a normal page ────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .skip, .ghost { transition: none; }
+  #text-back { display: none; }
   .stage { position: relative; height: auto; min-height: 0; padding: 3rem clamp(1.1rem, 4vw, 3.4rem); }
   .spacer { height: 0; }
   #scene, .grain { display: none; }
