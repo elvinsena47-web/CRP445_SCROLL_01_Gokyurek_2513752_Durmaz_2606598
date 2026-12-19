@@ -1,0 +1,92 @@
+{
+  "case": "01",
+  "title": "The 4.5-Billion-Year Clock",
+  "family": "Deep time",
+  "question": "Where does human history sit on a linear 4.54-billion-year scale?",
+  "port": 5401,
+  "anchor": "earth.present_share",
+  "anchor_claim": "0.0066 %",
+  "anchor_digits": 4,
+  "anchor_label": "human history as a share of Earth's history",
+  "derived": [
+    {
+      "key": "tape.metres",
+      "label": "tape length on stage",
+      "value": 100,
+      "unit": "m",
+      "digits": 0,
+      "beat": 1,
+      "source": "Teaching device: 1 m of tape = 45.4 Ma"
+    },
+    {
+      "key": "cambrian.start_ma",
+      "label": "start of the Cambrian",
+      "value": 538.8,
+      "unit": "Ma",
+      "digits": 1,
+      "beat": 3,
+      "source": "IUGS/CGMW 2023 chart, base of the Phanerozoic"
+    }
+  ],
+  "dataset": "IUGS/CGMW 2023 chronostratigraphic chart: 4.54 Ga, 100+ stage boundaries, one human timescale that will not fit.",
+  "beats": [
+    {
+      "name": "Cold open",
+      "share": 0.14,
+      "start": 0.0,
+      "end": 0.14,
+      "line": "One pixel is a million years."
+    },
+    {
+      "name": "The ruler",
+      "share": 0.2,
+      "start": 0.14,
+      "end": 0.34,
+      "line": "A metre of tape on the floor, and a nail at 4.54."
+    },
+    {
+      "name": "The first three billion",
+      "share": 0.18,
+      "start": 0.34,
+      "end": 0.52,
+      "line": "Nothing to see. That is the point."
+    },
+    {
+      "name": "The explosion",
+      "share": 0.16,
+      "start": 0.52,
+      "end": 0.68,
+      "line": "Cambrian, in the last hand's width."
+    },
+    {
+      "name": "The last six millimetres",
+      "share": 0.18,
+      "start": 0.68,
+      "end": 0.86,
+      "line": "Everything you have heard of fits on a thumbnail."
+    },
+    {
+      "name": "Coda",
+      "share": 0.14,
+      "start": 0.86,
+      "end": 1.0,
+      "line": "The tape is not the scale. The scale is the tape."
+    }
+  ],
+  "vectors": [
+    [
+      0.0,
+      0
+    ],
+    [
+      0.64,
+      3
+    ],
+    [
+      1.0,
+      5
+    ]
+  ],
+  "legal_scene": "One proportional band, one hairline, one typeface. No map, no photograph.",
+  "trap": "Making the timeline logarithmic and then labelling it linear."
+}

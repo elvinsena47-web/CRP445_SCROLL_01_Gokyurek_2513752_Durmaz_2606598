@@ -1,0 +1,141 @@
+{
+  "schema": "crp445.scroll/1",
+  "case": "01",
+  "title": "The 4.5-Billion-Year Clock",
+  "standfirst": "Earth's whole history on one tape, and our species occupies six millimetres of it.",
+  "anchor": "earth.present_share",
+  "beats": [
+    {
+      "id": "b0",
+      "name": "Cold open",
+      "start": 0.0,
+      "end": 0.14,
+      "line": "One pixel is a million years.",
+      "claims": [
+        "earth.age_ma"
+      ],
+      "scene": {
+        "kind": "drift",
+        "count": 260,
+        "seed": 11
+      }
+    },
+    {
+      "id": "b1",
+      "name": "The ruler",
+      "start": 0.14,
+      "end": 0.34,
+      "line": "A metre of tape on the floor, and a nail at 4.54.",
+      "claims": [
+        "tape.metres"
+      ],
+      "scene": {
+        "kind": "tape"
+      },
+      "attrib": "1 m of tape = 45.4 Ma"
+    },
+    {
+      "id": "b2",
+      "name": "The first three billion",
+      "start": 0.34,
+      "end": 0.52,
+      "line": "Nothing to see. That is the point.",
+      "claims": [
+        "earth.age_ma"
+      ],
+      "scene": {
+        "kind": "sweep",
+        "cols": 22,
+        "rows": 9
+      }
+    },
+    {
+      "id": "b3",
+      "name": "The explosion",
+      "start": 0.52,
+      "end": 0.68,
+      "line": "Cambrian, in the last hand's width.",
+      "claims": [
+        "cambrian.start_ma"
+      ],
+      "scene": {
+        "kind": "stack",
+        "parts": [
+          0.62,
+          0.2,
+          0.11,
+          0.07
+        ]
+      }
+    },
+    {
+      "id": "b4",
+      "name": "The last six millimetres",
+      "start": 0.68,
+      "end": 0.86,
+      "line": "Everything you have heard of fits on a thumbnail.",
+      "claims": [
+        "earth.human_ma"
+      ],
+      "scene": {
+        "kind": "band",
+        "value": 0.28
+      },
+      "attrib": "Measured, not estimated"
+    },
+    {
+      "id": "b5",
+      "name": "Coda",
+      "start": 0.86,
+      "end": 1.0,
+      "line": "The tape is not the scale. The scale is the tape.",
+      "claims": [
+        "earth.present_share"
+      ],
+      "scene": {
+        "kind": "wave",
+        "lanes": 7,
+        "amplitude": 0.42
+      },
+      "attrib": "the whole point"
+    }
+  ],
+  "claims": {
+    "earth.age_ma": {
+      "label": "Age of the Earth",
+      "value": 4540,
+      "unit": "Ma",
+      "digits": 0,
+      "source": "IUGS/CGMW 2023 chronostratigraphic chart, base of the Hadean"
+    },
+    "tape.metres": {
+      "label": "Tape length on stage",
+      "value": 100,
+      "unit": "m",
+      "digits": 0,
+      "source": "Teaching device: the tape is 100 m, so 1 m = 45.4 Ma"
+    },
+    "cambrian.start_ma": {
+      "label": "Start of the Cambrian",
+      "value": 538.8,
+      "unit": "Ma",
+      "digits": 1,
+      "source": "IUGS/CGMW 2023 chart, base of the Phanerozoic"
+    },
+    "earth.human_ma": {
+      "label": "Homo sapiens, first appearance",
+      "value": 0.3,
+      "unit": "Ma",
+      "digits": 2,
+      "source": "IUGS/CGMW 2023 chart; Omo Kibish dated 0.233 Ma"
+    },
+    "earth.present_share": {
+      "label": "human history as a share of Earth's history",
+      "value": 0.0066,
+      "unit": "%",
+      "digits": 4,
+      "source": "CGMW 2023 chart; Homo sapiens 0.300 Ma against 4,540 Ma"
+    }
+  },
+  "sources": "IUGS/CGMW 2023 chronostratigraphic chart; Cohen, Finney, Gibbard & Fan, The ICS International Chronostratigraphic Chart, Episodes 36 (2013) 199-204. The 100 m tape is a teaching device, not a measurement of the Earth."
+}

@@ -1,0 +1,62 @@
+# context/PLAN.md
+
+<!--
+STATE. Where we are, right now, and what is next. Update this file at the start
+of every phase, not at the end. A plan written after the work is a report.
+
+One unchecked box per phase. The first unchecked box is the current phase, and
+`context/ANTI_AMNESIA.md` tells a fresh session to find it.
+-->
+
+**Case 01 — The 4.5-Billion-Year Clock**
+**Anchor claim:** `earth.present_share` = `0.0066` `%`
+
+## The twelve phases
+
+- [x] **P00 setup** — SETUP_PROMPT.md authored, interview answered, scaffold approved
+- [ ] **P01 spine** — `story.json` with six beats and one claim; no pixels
+- [ ] **P02 stage** — one pinned stage, one scroll driver, six scenes, plain shapes
+- [ ] **P03 data** — every numeral bound to a claim; audit empty
+- [ ] **P04 type** — scale, measure, weight, one accent colour
+- [ ] **P05 motion** — what moves, how far, how fast, what never moves
+- [ ] **P06 craft** — composition, rhythm, 320 px, 1440 px, six captures
+- [ ] **P07 claim check** — anchor recomputed by hand and compared
+- [ ] **P08 performance** — bytes under budget, no long task over 100 ms
+- [ ] **P09 accessibility** — keyboard path, focus order, contrast, text route
+- [ ] **P10 harden** — break it on purpose; write the recovery files
+- [ ] **P11 package** — twelve checks, receipt, four-minute defence
+
+## Gates
+
+| gate | command | reads |
+|---|---|---|
+| vectors | `node tools/vectors.mjs` | the card's three vectors |
+| probe | `node tools/probe.mjs .` | the twelve checks |
+| budget | `wc -c ...` | first load under 6 MB |
+
+A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
+`BLOCKED` needs the reason written here, not in a message.
+
+## Next action
+
+<!-- One sentence. What the next session should do, and in which folder. -->
+
+`P01` (Elvin drives, Başak reviews): run `prompts/P01_spine.md`. Author `story.json` for this card from `reference/case_01.json` and the
+starter's shape. Six beats, one claim, no scenes yet.
+
+## Risks, in the order they will bite
+
+1. **Check nine.** A number typed into a caption instead of a claim. This is the
+   first failure every pair hits and the hardest to see later.
+2. **The share arithmetic.** Beat spans must be contiguous and sum to 1.000. Do
+   not round the ends to two decimals and expect them to meet.
+3. **The scene painter.** Each scene is your code. The starter's six are shapes,
+   not designs, and a map or a chart is a real piece of work. Budget a day.
+4. **The 320 px layout.** Design the type scale first, or you will write a
+   second stylesheet and let it drift.
+5. **A second source in the starter.** `earth.human_ma` cites "Omo Kibish dated
+   0.233 Ma", which is not on the card and disagrees with the 0.300 Ma the
+   anchor uses. Decide in P01: rewrite the source from the card, or drop it.
+6. **The sub-pixel hairline.** 6.6 mm of a 100 m tape is far below one pixel.
+   Any close-up must be labelled as a zoom of a linear scale, never as a new
+   scale (the card's trap).
