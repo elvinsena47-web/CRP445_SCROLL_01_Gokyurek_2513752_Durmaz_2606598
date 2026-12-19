@@ -202,6 +202,24 @@ Result:   PASS. First load measured 42,587 body bytes and 44,087 transfer
           13.19 ms. All twelve probe checks passed.
 Changed:  docs/evidence/P08_performance.txt, context/PLAN.md and this log.
           The baseline met both targets, so app.js and stage.css stayed unchanged.
+          Claude Code (app) cross-checked the byte count with `wc -c` on the
+          five first-load files: 42,587, the same number.
 Time:     ~2 min
+
+## 2026-12-19  P09 accessibility
+
+Prompt:   "Read prompts/P09_accessibility.md and carry it out exactly. Do
+          not fill docs/AUDIT.md: Başak writes it after testing the page
+          herself. Also decide whether gold should mark only the human
+          hairline (today it also draws the opening line), and record the
+          choice in context/LEDGER.md. When you finish, fill the outcome of
+          the P09 entry in prompts/PROMPTS.md and tick P09 in
+          context/PLAN.md."
+Door:     IDE (Codex in VS Code); the audit by Başak, by hand
+Asked for: keyboard path, focus order, contrast, the text route with the
+          claim, source and counter-argument
+Result:   OUTCOME_PENDING
+Changed:  OUTCOME_PENDING
+Time:     OUTCOME_PENDING
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->

@@ -20,3 +20,4 @@ powershell -ExecutionPolicy Bypass -File docs/ekran_goruntuleri/cek.ps1 P01 vect
 | 09 | P05 | 2026-12-19 20:41 | `09_P05_codex_bitti.png` | VS Code: Codex P05 özeti (1 dk 39 sn, 12/12, commit eb0fd24) |
 | 10 | P06 | 2026-12-19 20:53 | `10_P06_codex_bitti.png` | VS Code: Codex P06 özeti (4 dosya, 12 yakalama, 12/12, commit 61f01b3) |
 | 11 | P08 | 2026-12-19 21:45 | `11_P08_codex_prompt_hazir.png` | VS Code: P07 commit'i grafikte en üstte; Codex'te P08 promptu yazıldı |
+| 12 | P08 | 2026-12-19 21:48 | `12_P08_codex_bitti.png` | VS Code: Codex P08 özeti (42 587 bayt, en uzun görev 13,19 ms, 12/12, commit 83ad3a0) |
