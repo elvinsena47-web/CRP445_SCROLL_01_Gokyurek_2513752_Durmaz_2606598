@@ -226,6 +226,12 @@ Result:   All twelve probe checks passed, including 10 and 12. Headless
 Changed:  index.html, src/app.js, styles/stage.css, context/LEDGER.md,
           context/PLAN.md and this log. Gold marks the human hairline
           and its label only. docs/AUDIT.md untouched.
+          Claude Code (app) re-checked in the browser: skip link opens the
+          text route and focuses its title; the route shows 0.0066 % with
+          the card's source; Escape returns focus to the opener; the
+          counter is now ink, only the hairline is gold. The palette change
+          alters frames 1-6 of the hand storyboard (opening line and big
+          numbers no longer gold): marked DEĞİŞTİ in CIZIM_REHBERI.md.
 Time:     ~3 min
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->

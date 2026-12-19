@@ -1,6 +1,6 @@
 # Çizim rehberi: sitede ne varsa kâğıtta o
 
-Son güncelleme: 2026-12-19, P07. Site değişirse bu dosya güncellenir ve
+Son güncelleme: 2026-12-19, P09. Site değişirse bu dosya güncellenir ve
 değişen satır **DEĞİŞTİ** diye işaretlenir.
 
 Elle çizilmiş hali: `P06_storyboard_el_cizimi_defter.webp` (defter, 19.12.2026).
@@ -12,18 +12,18 @@ Okunaklı kopyası: `P06_P07_dijital_kopya.webp`.
 - **DEĞİŞTİ (P07): şerit 8 cm.** Üç tane 15 cm'lik şerit yatay A4'e sığmadığı
   için 8 cm'ye inildi; oranlar aynı kaldı.
 - 2–6. karelerde şeridin sol altında **"4 540 Ma ago"**, sağ altında **"Today"**.
-- 2–6. kutuların sağ üstünde o bölümün **büyük sayısı**, turuncu.
+- **DEĞİŞTİ (P09):** 2–6. kutuların sağ üstündeki **büyük sayı artık turuncu değil**, siyah/kurşun kalem.
 
 ## Altı kare
 
 | # | başlık | sağ üstteki sayı | şeritte ne var | büyük cümle | küçük not |
 |---|---|---|---|---|---|
-| 1 | *(başlık yok)* | *(yok)* | şerit yok: **8 cm tek ince turuncu çizgi**, etiketsiz | One pixel is a million years. | *(yok)* |
+| 1 | *(başlık yok)* | *(yok)* | şerit yok: **8 cm tek ince çizgi, kurşun kalem (DEĞİŞTİ P09: artık turuncu değil)**, etiketsiz | One pixel is a million years. | *(yok)* |
 | 2 | The ruler | 100 m | şerit içinde her **0,8 cm**'de bir çentik (10 aralık) | A metre of tape on the floor, and a nail at 4.54. | 100 m = 4 540 Ma, so each metre is 45.4 Ma |
 | 3 | The first three billion | 4 540 Ma | **soldan 5,29 cm** gölgeli (%66) | Nothing to see. That is the point. | Shaded: the first three billion years |
 | 4 | The explosion | 538.8 Ma | **en sağdaki 0,95 cm** gölgeli (%11,9) | Cambrian, in the last hand's width. | Start of the Cambrian |
 | 5 | The last six millimetres | 0.30 Ma | sağ uçta ince turuncu dikey çizgi; altında "Homo sapiens" ve "line drawn wider than its true width" | Everything you have heard of fits on a thumbnail. | 6.6 mm of a 100 m tape |
-| 6 | Coda | **0.0066 %** | aynı şerit, sağ uçta aynı çizgi, etiketsiz | The tape is not the scale. The scale is the tape. | Homo sapiens, not written history |
+| 6 | Coda | **0.0066 %** (siyah) | aynı şerit, sağ uçta aynı çizgi, etiketsiz | The tape is not the scale. The scale is the tape. | Homo sapiens, not written history |
 
 ## Hesaplar (jüri sorarsa)
 
@@ -38,9 +38,13 @@ Okunaklı kopyası: `P06_P07_dijital_kopya.webp`.
 "Sessiz açılış": sayfa yalnızca bir çizgi ve bir cümleyle başlıyor; ödevin
 "bir sadelik anı" puanı için. Çizgi diğer şeritlerle aynı uzunlukta.
 
-## Renk (P04)
+## Renk (DEĞİŞTİ, P09)
 
-Turuncu-altın (`#D8A24A`) tek vurgu rengi. Gerisi kurşun kalem/siyah.
+Turuncu **yalnızca** insan çizgisinde: 5. ve 6. karelerdeki sağ uçtaki ince
+dikey çizgi ve 5. karedeki "Homo sapiens" yazısı. Başka hiçbir şey turuncu
+değil (açılış çizgisi, büyük sayılar dahil). Neden: açılış çizgisi Dünya'nın
+bütün tarihini gösteriyor; insanla aynı renkte olursa ikisi aynı şeyi ölçüyor
+sanılır (context/LEDGER.md, P09).
 
 ## Yapma
 
