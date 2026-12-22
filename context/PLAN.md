@@ -23,7 +23,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P07 claim check** — anchor recomputed by hand and compared
 - [x] **P08 performance** — bytes under budget, no long task over 100 ms
 - [x] **P09 accessibility** — keyboard path, focus order, contrast, text route
-- [ ] **P10 harden** — break it on purpose; write the recovery files
+- [x] **P10 harden** — break it on purpose; write the recovery files
 - [ ] **P11 package** — twelve checks, receipt, four-minute defence
   - [x] **Before packaging:** hand-drawn storyboard photographed on
         19.12.2026 (`docs/storyboard/P06_storyboard_el_cizimi_defter.webp`);

@@ -34,3 +34,10 @@ example.
 
 Check one rejects "Gökyürek". The folder uses `Gokyurek`; the real spelling is
 kept in `docs/TEAM.md`.
+
+## 2026-12-22  P10 recovery drills
+
+The share rejection is active in `auditClaims()`: changing b0 from `0.14` to
+`0.15` failed checks 6 and 9 with a span mismatch and a sum of `1.010`. The
+typed-caption rejection is also active: replacing b0 `attrib` with `4 540 Ma`
+failed check 9. Restoring both values returns the twelve-check probe to PASS.

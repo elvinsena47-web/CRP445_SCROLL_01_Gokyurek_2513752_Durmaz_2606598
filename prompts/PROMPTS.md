@@ -234,4 +234,25 @@ Changed:  index.html, src/app.js, styles/stage.css, context/LEDGER.md,
           numbers no longer gold): marked DEĞİŞTİ in CIZIM_REHBERI.md.
 Time:     ~3 min
 
+## 2026-12-22  P10 harden
+
+Prompt:   "Read prompts/P10_harden.md and carry it out exactly. When you
+          finish, fill the outcome of the P10 entry in prompts/PROMPTS.md
+          and tick P10 in context/PLAN.md."
+Door:     IDE (Codex in VS Code)
+Asked for: two intentional failures and recovery evidence: shares that do
+          not sum to 1.000, a typed number in a caption, then the five-minute
+          fresh-session drill
+Result:   broke b0 share from 0.14 to 0.15: checks 6 and 9 failed with a
+          span mismatch and sum 1.010, then restored it. Broke check 9 with
+          typed caption `4 540 Ma`, then restored `Age of the Earth`. Wrote
+          both restorations and the drills in docs/RECOVERY.md. A fresh
+          IDE session named `earth.present_share = 0.0066 %`, port 5401,
+          and P10 harden from ANTI_AMNESIA alone. Final probe and vectors
+          both pass.
+Changed:  context/ANTI_AMNESIA.md, context/MEMORY.md, context/PLAN.md,
+          docs/RECOVERY.md and this log; story.json was restored with no
+          net content change.
+Time:     ~10 min
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->

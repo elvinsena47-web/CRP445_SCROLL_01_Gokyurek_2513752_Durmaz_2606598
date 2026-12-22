@@ -26,7 +26,8 @@ tell you about phases we have finished.
 - This page runs on **localhost:5401** and serves one document plus one module.
 - The claim is **earth.present_share = 0.0066 %**, and its source line says
   **CGMW 2023 chart; Homo sapiens 0.300 Ma against 4,540 Ma**.
-- We are on **P09 accessibility, manual audit**: Codex part done (8f0b4ae); Başak writes docs/AUDIT.md, then P10 harden.
+- We are on **P10 harden**: break the share and caption rules on purpose,
+  prove recovery, run the five-minute drill, then package P11.
 
 ## If you cannot say them back
 
