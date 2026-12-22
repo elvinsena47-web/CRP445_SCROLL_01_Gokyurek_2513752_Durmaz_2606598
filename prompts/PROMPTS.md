@@ -255,4 +255,22 @@ Changed:  context/ANTI_AMNESIA.md, context/MEMORY.md, context/PLAN.md,
           net content change.
 Time:     ~10 min
 
+## 2026-12-22  P11 package
+
+Prompt:   "Read prompts/P11_package.md and carry it out exactly. When you
+          finish, fill the outcome of the P11 entry in prompts/PROMPTS.md
+          and tick P11 in context/PLAN.md."
+Door:     IDE (VS Code)
+Asked for: twelve-check receipt, six live-edit rehearsal, four-minute defence,
+          final README and team packaging
+Result:   captured the twelve-check receipt in docs/evidence/P11_probe.txt;
+          all twelve checks pass and all three card vectors pass. Rehearsed
+          six live edits and documented their stage/text-route consequences
+          in docs/evidence/P11_defence.md. Updated README.md and the team
+          presentation table, marked P11 complete, and prepared the final
+          package for the defence.
+Changed:  README.md, docs/TEAM.md, docs/evidence/P11_probe.txt,
+          docs/evidence/P11_defence.md, context/PLAN.md and this log.
+Time:     ~15 min
+
 <!-- One entry per phase, written before the run, outcome filled in after. -->

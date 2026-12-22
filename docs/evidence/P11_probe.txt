@@ -1,0 +1,19 @@
+
+CRP445 — The Long Scroll · repository probe
+path  C:\Users\User\OneDrive\Desktop\CRP445_SCROLL_01_Gokyurek_2513752_Durmaz_2606598
+case  01
+────────────────────────────────────────────────────────────────────────
+  1  PASS  repository folder name                           case 01
+  2  PASS  required files                                   18 files present
+  3  PASS  at least five commits                            27 commits
+  4  PASS  PROMPTS.md has dated entries                     13 dated entries
+  5  PASS  context and evidence files have content          all eight files carry real text
+  6  PASS  story.json validates and covers the scroll       6 beats, 8 claims
+  7  PASS  the engine is deterministic                      8 probes stable
+  8  PASS  the card vectors resolve                         3 vectors match case 01
+  9  PASS  every claim has a value, unit and source         8 claims carry a source
+ 10  PASS  reduced motion keeps the argument                reduced-motion block and text route present
+ 11  PASS  no remote runtime dependency                     no remote URLs in code or markup
+ 12  PASS  asset budget and basic accessibility             45 kB of source
+────────────────────────────────────────────────────────────────────────
+All checks pass.

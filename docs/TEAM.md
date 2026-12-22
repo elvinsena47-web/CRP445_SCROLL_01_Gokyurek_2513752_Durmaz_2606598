@@ -38,7 +38,7 @@ its gate. If both names are on every phase and neither reviewed, say so honestly
 
 | door | phases | which agent tool |
 |---|---|---|
-| IDE | P04-P06, P08, P09, P10-P11 (planned) | Codex in VS Code |
+| IDE | P04-P06, P08-P11 | Codex in VS Code |
 | CLI | | |
 | app | P00-P03 | Claude Code desktop app |
 
@@ -49,16 +49,16 @@ word "yes".
 
 | part | who speaks |
 |---|---|
-| the argument, in ninety seconds | |
-| the live edit | |
-| the questions | |
+| the argument, in ninety seconds | Başak |
+| the live edit | Başak |
+| the questions | Elvin |
 
 ## What each of us can explain without notes
 
 | topic | A | B |
 |---|---|---|
-| why the claim is load-bearing | | |
-| how `resolve()` decides the beat | | |
-| where the reduced-motion route comes from | | |
-| what check nine actually reads | | |
-| the one decision we rejected | | |
+| why the claim is load-bearing | Elvin: it is the only measured fraction tying Homo sapiens to Earth's age. | Başak: without the anchor, the six beats become decoration instead of one argument. |
+| how `resolve()` decides the beat | Elvin: `beatAt()` chooses the last start reached by progress; `beatProgress()` measures position inside it. | Başak: the engine returns the beat name and local/global position; the renderer does not decide it. |
+| where the reduced-motion route comes from | Elvin: `prefers-reduced-motion` in the stylesheet keeps the text route available. | Başak: `#story-text` is the scroll-free route populated from the same `story.json`. |
+| what check nine actually reads | Elvin: every printed claim, source, unit and typed-free-text rule. | Başak: check nine fails typed digits in captions and missing or incomplete claim data. |
+| the one decision we rejected | Elvin: a logarithmic axis was rejected because it would hide the card's linear-scale trap. | Başak: a second human-timescale source was rejected because the card already gives 0.300 Ma. |

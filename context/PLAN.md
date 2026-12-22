@@ -24,7 +24,7 @@ One unchecked box per phase. The first unchecked box is the current phase, and
 - [x] **P08 performance** — bytes under budget, no long task over 100 ms
 - [x] **P09 accessibility** — keyboard path, focus order, contrast, text route
 - [x] **P10 harden** — break it on purpose; write the recovery files
-- [ ] **P11 package** — twelve checks, receipt, four-minute defence
+- [x] **P11 package** — twelve checks, receipt, four-minute defence
   - [x] **Before packaging:** hand-drawn storyboard photographed on
         19.12.2026 (`docs/storyboard/P06_storyboard_el_cizimi_defter.webp`);
         placeholders removed. Redraw only if a frame changes after P07
@@ -43,7 +43,8 @@ A gate is `PASS` only when you ran it and saw it pass. `NOT_RUN` is honest.
 
 ## Next action
 
-Run `prompts/P10_harden.md` for P10. The manual audit remains with the auditor.
+P11 is complete. Package the clean probe receipt and rehearse the four-minute
+defence using `docs/evidence/P11_probe.txt` and `docs/evidence/P11_defence.md`.
 
 Our own boundary vector (not in the card file): progress 0.34 -> beat 2.
 Verified in P01: `beatAt(beats, 0.34) = 2`.

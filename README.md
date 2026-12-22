@@ -16,3 +16,8 @@ node tools/probe.mjs .     # the twelve checks; exit code 0 is a clean pass
 
 No framework, no build step, no network. Start with `AGENTS.md`; if lost,
 `context/ANTI_AMNESIA.md`.
+
+## P11 package
+
+Final twelve-check receipt: `docs/evidence/P11_probe.txt`.
+Live-edit rehearsal and the four-minute defence: `docs/evidence/P11_defence.md`.
