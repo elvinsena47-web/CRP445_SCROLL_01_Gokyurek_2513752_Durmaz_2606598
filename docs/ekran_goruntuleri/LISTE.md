@@ -22,3 +22,4 @@ powershell -ExecutionPolicy Bypass -File docs/ekran_goruntuleri/cek.ps1 P01 vect
 | 11 | P08 | 2026-12-19 21:45 | `11_P08_codex_prompt_hazir.png` | VS Code: P07 commit'i grafikte en üstte; Codex'te P08 promptu yazıldı |
 | 12 | P08 | 2026-12-19 21:48 | `12_P08_codex_bitti.png` | VS Code: Codex P08 özeti (42 587 bayt, en uzun görev 13,19 ms, 12/12, commit 83ad3a0) |
 | 13 | P09 | 2026-12-19 21:54 | `13_P09_codex_bitti.png` | VS Code: Codex P09 özeti (klavye, kontrast, altın yalnız insan çizgisi; commit 8f0b4ae) |
+| 14 | P11 | 2026-12-23 14:01 | `14_P11_son_kontrol_12_12.png` | Elvin incelemesi: vectors ve probe 12/12, saat ve tarih gorunur |
