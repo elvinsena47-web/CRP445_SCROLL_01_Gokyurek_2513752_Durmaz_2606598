@@ -272,5 +272,9 @@ Result:   captured the twelve-check receipt in docs/evidence/P11_probe.txt;
 Changed:  README.md, docs/TEAM.md, docs/evidence/P11_probe.txt,
           docs/evidence/P11_defence.md, context/PLAN.md and this log.
 Time:     ~15 min
+Review:   2026-12-23, Elvin (reviewer for P09 audit, P10, P11), with Claude
+          Code (app): pulled 779a4bd..5ac65b8; no change to story.json,
+          src/, index.html or styles/; vectors pass; probe exit 0, 12/12.
+          Fixed one stale line: ANTI_AMNESIA still said "P10 harden".
 
 <!-- One entry per phase, written before the run, outcome filled in after. -->
